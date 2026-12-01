@@ -2,7 +2,7 @@
   "name": "spiro-design-system",
   "version": "0.17.0",
   "private": true,
-  "description": "Spiro Design System monorepo — tokens, React components, and Figma plugin.",
+  "description": "Spiro Design System monorepo — tokens and React components.",
   "workspaces": [
     "packages/*"
   ],

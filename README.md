@@ -1,6 +1,6 @@
 # Spiro Design System
 
-Single source of truth for the Spiro brand — colors, typography, spacing, shadows, gradients, and 14 components — distributed as npm packages, a Figma plugin, and W3C-spec JSON.
+Single source of truth for the Spiro brand — colors, typography, spacing, shadows, gradients, and 14 components — distributed as npm packages and W3C-spec JSON, and mirrored in the Figma library file.
 
 ## Packages
 
@@ -8,7 +8,6 @@ Single source of truth for the Spiro brand — colors, typography, spacing, shad
 | ---------------------- | ---------------------------------------------------------------- |
 | **`@aslicopper/tokens`**    | CSS variables, JS/TS constants, W3C tokens.json, Tailwind preset |
 | **`@aslicopper/react`**     | React components (`Button`, more coming) styled with the tokens  |
-| **`@aslicopper/figma-plugin`** | Plugin .zip that imports the system into Figma (**outdated**, see below) |
 
 Code packages are generated from `figma-import.json`. The Figma library file is kept in step with it directly (see [Figma ↔ repo sync](#figma--repo-sync)).
 
@@ -73,7 +72,7 @@ export const App = () => <Button variant="primary">Swap battery</Button>;
 git tag v0.17.0 && git push --tags
 ```
 
-The `Publish` GitHub Action builds every package, pushes to GitHub Packages, and attaches the Figma plugin .zip to the GitHub Release.
+The `Publish` GitHub Action builds every package, pushes to GitHub Packages, and creates a GitHub Release with generated notes.
 
 ## Editing tokens
 
@@ -83,7 +82,7 @@ The source of truth for code is `packages/tokens/src/figma-import.json`. Edit it
 
 Figma library: [Design System – Consumer Side](https://www.figma.com/design/TwQ505jga5Nz5zJAVPmD8s/Design-System---Consumer-Side)
 
-The importer plugin in `packages/figma-plugin` is outdated (its tokens are frozen at 0.16.0), so don't re-run it against the library. Keep the two in step directly instead:
+There's no import plugin; it was removed in 0.17.0. Keep the two in step directly instead:
 
 - **Figma → repo:** read variables and text styles through the Figma MCP and update `figma-import.json`.
 - **Repo → Figma:** write variables and styles through the Figma MCP, or add them by hand.
@@ -118,8 +117,8 @@ spiro-design-system/
 │   │   └── dist/            # generated: tokens.css/.js/.cjs/.json/.d.ts + tailwind preset
 │   ├── react/               # @aslicopper/react
 │   │   └── src/Button/
-│   └── figma-plugin/        # @aslicopper/figma-plugin
-│       └── spiro-figma-importer.zip
+│   └── preview/             # @aslicopper/preview (private visual preview site)
+│       └── scripts/build.py
 ├── .github/workflows/publish.yml
 └── package.json             # npm workspaces root
 ```

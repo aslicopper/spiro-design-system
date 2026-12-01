@@ -37,10 +37,15 @@ A see-through (alpha) colour token is now named after the solid token it's based
 ### Changed
 - Version 0.16.0 → 0.17.0 for all packages. `@aslicopper/react` now depends on `@aslicopper/tokens@^0.17.0`.
 
+### Fixed
+- `@aslicopper/react` build: type generation failed with `Cannot find module './Button'` because the package had no `tsconfig.json`. Added one that uses bundler module resolution and React's JSX transform, so `npm run build`, and with it the publish workflow, now succeeds.
+
+### Removed
+- **Figma importer plugin** (`packages/figma-plugin`, `spiro-figma-importer.zip`). Its tokens were frozen at 0.16.0 and its source isn't in this repo, so it couldn't be rebuilt. Running it against the library file could also delete newer work. Keep Figma and the repo in step directly instead; see "Figma ↔ repo sync" in the README. GitHub Releases no longer include a `.zip` attachment. The `obsolete*` lists in `figma-import.json` stay as a history of renames.
+
 ### Notes
 - There are now 39 text styles, up from 28.
 - Figma has three components that aren't in this repo yet: **Top Nav**, **Wallet Chip** and a compact pill **Toast** (Generic / Info / Success / Alert / Error). See "Figma ↔ repo sync" in the README.
-- The Figma importer plugin `.zip` is outdated. Its tokens are baked into the build, so it doesn't include anything in this release. See `packages/figma-plugin/README.md`.
 
 ## 0.16.0 — 2026-04-25
 
