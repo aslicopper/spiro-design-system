@@ -55,7 +55,12 @@
     "opacity/56",
     "opacity/72",
     "opacity/88",
-    "accent/active"
+    "accent/active",
+    "fg/muted-blend",
+    "fg/subtle-blend",
+    "fg/onAccent-blend",
+    "bg/blend",
+    "border/blend"
   ],
   "obsoleteTextStyles": [
     "display-xl",
@@ -166,7 +171,20 @@
           }
         },
         {
-          "name": "fg/muted-blend",
+          "name": "fg/default-80",
+          "type": "COLOR",
+          "scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "Light": "#18181BCC",
+            "Dark": "#FBFAF7CC"
+          }
+        },
+        {
+          "name": "fg/default-60",
           "type": "COLOR",
           "scopes": [
             "TEXT_FILL",
@@ -179,7 +197,7 @@
           }
         },
         {
-          "name": "fg/subtle-blend",
+          "name": "fg/default-40",
           "type": "COLOR",
           "scopes": [
             "TEXT_FILL",
@@ -188,6 +206,45 @@
           ],
           "valuesByMode": {
             "Light": "#18181B66",
+            "Dark": "#FBFAF766"
+          }
+        },
+        {
+          "name": "fg/onAccent-80",
+          "type": "COLOR",
+          "scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "Light": "#FBFAF7CC",
+            "Dark": "#FBFAF7CC"
+          }
+        },
+        {
+          "name": "fg/onAccent-60",
+          "type": "COLOR",
+          "scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "Light": "#FBFAF799",
+            "Dark": "#FBFAF799"
+          }
+        },
+        {
+          "name": "fg/onAccent-40",
+          "type": "COLOR",
+          "scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "Light": "#FBFAF766",
             "Dark": "#FBFAF766"
           }
         },
@@ -296,7 +353,7 @@
           }
         },
         {
-          "name": "bg/blend",
+          "name": "bg/inverse-6",
           "type": "COLOR",
           "scopes": [
             "FRAME_FILL",
@@ -381,7 +438,7 @@
           }
         },
         {
-          "name": "border/blend",
+          "name": "border/blend-20",
           "type": "COLOR",
           "scopes": [
             "STROKE_COLOR"

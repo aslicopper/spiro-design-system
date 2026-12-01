@@ -93,7 +93,7 @@ Status as of 2026-12-01:
 
 | Area | State |
 | --- | --- |
-| Variables (colour, spacing, radius, stroke, opacity: 388) | Identical in Figma and repo |
+| Variables (colour, spacing, radius, stroke, opacity: 392) | Identical in Figma and repo |
 | Text styles (39) | Identical in Figma and repo, except `display-72`'s letter spacing, which is −2px in Figma and −2% in the repo. Figma needs fixing. |
 | Effect styles (9), gradient paint styles (45) | Same names |
 | Typography variables (`fontSize/*`, `fontFamily/*` …) | In `tokens-studio.json`, not `figma-import.json` |

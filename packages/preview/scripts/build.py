@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Build library/preview.html — the v0.16 single-file visual spec.
+Build library/preview.html — the v0.17 single-file visual spec.
 
 Design goals
 ------------
@@ -416,16 +416,20 @@ SEMANTIC_TOKENS = [
     ("Surface",    "bg.subtle",        "--spiro-bg-subtle",        "bg.cream.50",     "bg.navy.900",    "Hover-state for neutral surfaces."),
     ("Surface",    "bg.muted",         "--spiro-bg-muted",         "bg.cream.100",    "bg.navy.900",    "Secondary surface / card body."),
     ("Surface",    "bg.inverse",       "--spiro-bg-inverse",       "bg.navy.950",     "bg.cream.25",    "Inverse surface, navy-anchored. Theme-flips."),
-    ("Surface",    "bg.blend",         "--spiro-bg-blend",         "navy 6%",         "cream 6%",       "Translucent inverse — overlay layer for tinting."),
+    ("Surface",    "bg.inverse-6",     "--spiro-bg-inverse-6",     "navy 6%",         "cream 6%",       "bg.inverse at 6%. Translucent overlay layer for tinting. Was bg.blend."),
     ("Surface",    "bg.contrast",      "--spiro-bg-contrast",      "#FFFFFF",          "#000000",        "Theme-flipping pure (white ↔ black)."),
     ("Surface",    "bg.black / bg.white", "--spiro-bg-black",      "static",           "static",         "Static pure colours; never flip."),
 
     ("Text",       "fg.default",       "--spiro-fg-default",       "color.zinc.900", "color.zinc.50",  "Default body text."),
     ("Text",       "fg.muted",         "--spiro-fg-muted",         "color.zinc.500", "color.zinc.400", "Meta / captions / labels."),
-    ("Text",       "fg.muted-blend",   "--spiro-fg-muted-blend",   "zinc.900 60%",   "zinc.50 60%",    "Alpha-blend muted — same hue as default."),
     ("Text",       "fg.subtle",        "--spiro-fg-subtle",        "color.zinc.500", "color.zinc.500", "Tertiary — disabled copy."),
-    ("Text",       "fg.subtle-blend",  "--spiro-fg-subtle-blend",  "zinc.900 40%",   "zinc.50 40%",    "Alpha-blend subtle."),
+    ("Text",       "fg.default-80",    "--spiro-fg-default-80",    "zinc.900 80%",    "cream 80%",      "fg.default at 80%. Secondary text that needs strong contrast (8.4–9.4:1)."),
+    ("Text",       "fg.default-60",    "--spiro-fg-default-60",    "zinc.900 60%",    "cream 60%",      "fg.default at 60%. Meta and captions; only just passes AA on cream (4.4–4.6:1). Was fg.muted-blend."),
+    ("Text",       "fg.default-40",    "--spiro-fg-default-40",    "zinc.900 40%",    "cream 40%",      "fg.default at 40%. Placeholder / decorative; fails AA for text. Was fg.subtle-blend."),
     ("Text",       "fg.on-accent",     "--spiro-fg-on-accent",     "#FBFAF7",        "#FBFAF7",        "Text on accent / status fills."),
+    ("Text",       "fg.on-accent-80",  "--spiro-fg-on-accent-80",  "#FBFAF7 80%",     "#FBFAF7 80%",    "Secondary text on dark or brand surfaces, under fg.on-accent. AA for body text on all dark cards (lowest 4.7:1 on #2E57B4). Doesn't flip."),
+    ("Text",       "fg.on-accent-60",  "--spiro-fg-on-accent-60",  "#FBFAF7 60%",     "#FBFAF7 60%",    "Large text and icons on dark or brand surfaces. Fails AA for body text on #2E57B4 and accent (3.2–3.4:1)."),
+    ("Text",       "fg.on-accent-40",  "--spiro-fg-on-accent-40",  "#FBFAF7 40%",     "#FBFAF7 40%",    "Decorative only on dark or brand surfaces (dividers, inactive marks). Fails AA for text."),
     ("Text",       "fg.inverse",       "--spiro-fg-inverse",       "color.zinc.50",  "color.zinc.900", "Inverts with theme."),
     ("Text",       "fg.contrast",      "--spiro-fg-contrast",      "#FFFFFF",        "#000000",        "Theme-flipping pure (white ↔ black)."),
     ("Text",       "fg.black / fg.white", "--spiro-fg-black",      "static",         "static",         "Static pure colours; never flip."),
@@ -433,7 +437,7 @@ SEMANTIC_TOKENS = [
     ("Border",     "border.subtle",    "--spiro-border-subtle",    "color.zinc.100", "color.zinc.800", "Default divider."),
     ("Border",     "border.default",   "--spiro-border-default",   "color.zinc.200", "color.zinc.700", "Input borders."),
     ("Border",     "border.strong",    "--spiro-border-strong",    "color.zinc.300", "color.zinc.500", "Hover / selected state."),
-    ("Border",     "border.blend",     "--spiro-border-blend",     "zinc.500 20%",   "zinc.500 20%",   "Alpha-blend border — same hue as fg.subtle."),
+    ("Border",     "border.blend-20",  "--spiro-border-blend-20",  "zinc.500 20%",    "zinc.500 20%",   "zinc.500 at 20% (no solid border token has this colour, so it keeps blend in its name). Was border.blend."),
     ("Border",     "border.focus",     "--spiro-border-focus",     "color.blue.500", "color.blue.400", "Focus ring."),
 
     ("Accent",     "accent.default",   "--spiro-accent-default",   "color.blue.500",   "color.blue.400", "Primary brand — Spiro Blue."),
@@ -744,9 +748,9 @@ def semantic_preview():
           '<div class="sem-preview__card-head">'
             '<div class="sem-preview__eyebrow" data-tk="fg.muted">Account</div>'
             '<div class="sem-preview__title" data-tk="fg.default">John Mwangi</div>'
-            '<div class="sem-preview__sub"   data-tk="fg.muted-blend">Nairobi · Boda rider since 2024</div>'
+            '<div class="sem-preview__sub"   data-tk="fg.default-60">Nairobi · Boda rider since 2024</div>'
           '</div>'
-          '<div class="sem-preview__divider" data-tk="border.blend"></div>'
+          '<div class="sem-preview__divider" data-tk="border.blend-20"></div>'
           # Tabs/Segment using accent.selected / accent.deselected — exercises the new state tokens
           '<div class="sem-preview__tabs">'
             '<span class="sem-preview__tab sem-preview__tab--selected"   data-tk="accent.selected / accent.selected-fg">Lease to own</span>'
@@ -754,7 +758,7 @@ def semantic_preview():
             '<span class="sem-preview__tab sem-preview__tab--deselected" data-tk="accent.deselected / accent.deselected-fg">Fleet purchase</span>'
           '</div>'
           '<p class="sem-preview__p" data-tk="fg.default">Your bike is due for its 90-day service. Book a slot at your nearest service centre to keep your warranty active.</p>'
-          '<p class="sem-preview__p sem-preview__p--muted" data-tk="fg.subtle-blend">Service takes roughly 45 minutes.</p>'
+          '<p class="sem-preview__p sem-preview__p--muted" data-tk="fg.default-40">Service takes roughly 45 minutes.</p>'
           '<div class="sem-preview__pill-row">'
             '<span class="sem-preview__pill sem-preview__pill--success" data-tk="success.default / fg.on-accent">Active</span>'
             '<span class="sem-preview__pill sem-preview__pill--warning" data-tk="warning.default / fg.on-accent">Service due</span>'
@@ -2172,7 +2176,7 @@ PAGE = r"""<!doctype html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Spiro Design System · v0.16</title>
+<title>Spiro Design System · v0.17</title>
 <style>{fonts}</style>
 <style>{tokens}</style>
 <style>{buttons}</style>
@@ -2186,7 +2190,7 @@ PAGE = r"""<!doctype html>
     <span class="nav__logo" aria-hidden="true"></span>
     Spiro Design System
   </a>
-  <span class="nav__version">v0.16</span>
+  <span class="nav__version">v0.17</span>
   <div class="nav__spacer"></div>
   <button id="themeToggle" class="nav__action" aria-label="Toggle colour theme">
     <span id="themeToggleLabel">Dark mode</span>
@@ -2249,13 +2253,13 @@ PAGE = r"""<!doctype html>
         Primitives, components, icons, and patterns. Token-driven, theme-ready, WCAG-AA throughout.
       </p>
       <p class="hero__note">
-        <span class="hero__note-tag">v0.16 · first public version</span>
+        <span class="hero__note-tag">v0.17 · evolving foundation</span>
         <span class="hero__note-body">Foundations are stable — colour, typography, spacing, shadows, gradients, the Button component. The system will keep evolving as you build with us. If something is missing, open an issue on the repo and we'll fold it in.</span>
       </p>
       <div class="hero__pills">
         <span class="hero__pill"><span class="hero__pill-num">15</span><span class="hero__pill-label">Colour families</span></span>
         <span class="hero__pill"><span class="hero__pill-num">13</span><span class="hero__pill-label">Steps per family</span></span>
-        <span class="hero__pill"><span class="hero__pill-num">28</span><span class="hero__pill-label">Type roles</span></span>
+        <span class="hero__pill"><span class="hero__pill-num">39</span><span class="hero__pill-label">Type roles</span></span>
         <span class="hero__pill"><span class="hero__pill-num">6</span><span class="hero__pill-label">Button variants</span></span>
         <span class="hero__pill"><span class="hero__pill-num">13</span><span class="hero__pill-label">Line icons</span></span>
         <span class="hero__pill"><span class="hero__pill-num">6</span><span class="hero__pill-label">Patterns</span></span>

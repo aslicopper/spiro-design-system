@@ -14,8 +14,12 @@ export interface SpiroTokens {
   "colorFgOnAccent": string | number;
   "colorFgOnInverse": string | number;
   "colorFgOnLight": string | number;
-  "colorFgMutedBlend": string | number;
-  "colorFgSubtleBlend": string | number;
+  "colorFgDefault80": string | number;
+  "colorFgDefault60": string | number;
+  "colorFgDefault40": string | number;
+  "colorFgOnAccent80": string | number;
+  "colorFgOnAccent60": string | number;
+  "colorFgOnAccent40": string | number;
   "colorFgContrast": string | number;
   "colorFgBlack": string | number;
   "colorFgWhite": string | number;
@@ -24,7 +28,7 @@ export interface SpiroTokens {
   "colorBgSubtle": string | number;
   "colorBgMuted": string | number;
   "colorBgInverse": string | number;
-  "colorBgBlend": string | number;
+  "colorBgInverse6": string | number;
   "colorBgContrast": string | number;
   "colorBgBlack": string | number;
   "colorBgWhite": string | number;
@@ -37,7 +41,7 @@ export interface SpiroTokens {
   "colorBorderSubtle": string | number;
   "colorBorderDefault": string | number;
   "colorBorderStrong": string | number;
-  "colorBorderBlend": string | number;
+  "colorBorderBlend20": string | number;
   "colorBorderFocus": string | number;
   "colorBorderInverse": string | number;
   "colorAccentDefault": string | number;
