@@ -39,12 +39,18 @@ jobs:
         run: npm publish
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # The repo's .npmrc reads ${NPM_TOKEN} and outranks setup-node's
+          # auth file, so it must be set too or npm sends an empty token (401).
+          NPM_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Publish @aslicopper/react
         working-directory: packages/react
         run: npm publish
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # The repo's .npmrc reads ${NPM_TOKEN} and outranks setup-node's
+          # auth file, so it must be set too or npm sends an empty token (401).
+          NPM_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
