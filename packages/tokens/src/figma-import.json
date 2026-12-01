@@ -179,6 +179,19 @@
           }
         },
         {
+          "name": "fg/onAccent-blend",
+          "type": "COLOR",
+          "scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "Light": "#FBFAF7CC",
+            "Dark": "#FBFAF7CC"
+          }
+        },
+        {
           "name": "fg/subtle-blend",
           "type": "COLOR",
           "scopes": [

@@ -15,6 +15,7 @@ export const tokens = {
   "colorFgOnInverse": "#FBFAF7",
   "colorFgOnLight": "#18181B",
   "colorFgMutedBlend": "#18181B99",
+  "colorFgOnAccentBlend": "#FBFAF7CC",
   "colorFgSubtleBlend": "#18181B66",
   "colorFgContrast": "#FFFFFF",
   "colorFgBlack": "#000000",

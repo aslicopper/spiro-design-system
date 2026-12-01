@@ -13,6 +13,7 @@ module.exports = {
                 "onInverse": "var(--spiro-fg-on-inverse)",
                 "onLight": "var(--spiro-fg-on-light)",
                 "muted-blend": "var(--spiro-fg-muted-blend)",
+                "onAccent-blend": "var(--spiro-fg-on-accent-blend)",
                 "subtle-blend": "var(--spiro-fg-subtle-blend)",
                 "contrast": "var(--spiro-fg-contrast)",
                 "black": "var(--spiro-fg-black)",

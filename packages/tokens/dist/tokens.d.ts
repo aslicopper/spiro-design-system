@@ -15,6 +15,7 @@ export interface SpiroTokens {
   "colorFgOnInverse": string | number;
   "colorFgOnLight": string | number;
   "colorFgMutedBlend": string | number;
+  "colorFgOnAccentBlend": string | number;
   "colorFgSubtleBlend": string | number;
   "colorFgContrast": string | number;
   "colorFgBlack": string | number;

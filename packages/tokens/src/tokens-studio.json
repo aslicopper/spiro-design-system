@@ -85,6 +85,18 @@
         "$type": "color",
         "$value": "#18181b99"
       },
+      "onAccent-blend": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "color",
+        "$value": "#fbfaf7cc"
+      },
       "subtle-blend": {
         "$extensions": {
           "com.figma.scopes": [
@@ -4330,6 +4342,18 @@
         },
         "$type": "color",
         "$value": "#fbfaf799"
+      },
+      "onAccent-blend": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "color",
+        "$value": "#fbfaf7cc"
       },
       "subtle-blend": {
         "$extensions": {
