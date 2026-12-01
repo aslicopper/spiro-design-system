@@ -12,8 +12,12 @@
   --spiro-fg-on-accent: #FBFAF7;
   --spiro-fg-on-inverse: #FBFAF7;
   --spiro-fg-on-light: #18181B;
-  --spiro-fg-muted-blend: #18181B99;
-  --spiro-fg-subtle-blend: #18181B66;
+  --spiro-fg-default-80: #18181BCC;
+  --spiro-fg-default-60: #18181B99;
+  --spiro-fg-default-40: #18181B66;
+  --spiro-fg-on-accent-80: #FBFAF7CC;
+  --spiro-fg-on-accent-60: #FBFAF799;
+  --spiro-fg-on-accent-40: #FBFAF766;
   --spiro-fg-contrast: #FFFFFF;
   --spiro-fg-black: #000000;
   --spiro-fg-white: #FFFFFF;
@@ -22,7 +26,7 @@
   --spiro-bg-subtle: #F6F4EE;
   --spiro-bg-muted: #EEEBE1;
   --spiro-bg-inverse: #0F0E25;
-  --spiro-bg-blend: #0F0E250F;
+  --spiro-bg-inverse-6: #0F0E250F;
   --spiro-bg-contrast: #FFFFFF;
   --spiro-bg-black: #000000;
   --spiro-bg-white: #FFFFFF;
@@ -35,7 +39,7 @@
   --spiro-border-subtle: #F4F4F5;
   --spiro-border-default: #E4E4E7;
   --spiro-border-strong: #D4D4D8;
-  --spiro-border-blend: #71717A33;
+  --spiro-border-blend-20: #71717A33;
   --spiro-border-focus: #3038FC;
   --spiro-border-inverse: #FBFAF7;
   --spiro-accent-default: #3038FC;
@@ -360,6 +364,12 @@
   --spiro-rose-950: #4C0519;
   --spiro-rose-975: #26020D;
 
+  /* ---------- Deprecated aliases (removed in 0.18.0) ---------- */
+  --spiro-fg-muted-blend: var(--spiro-fg-default-60);
+  --spiro-fg-subtle-blend: var(--spiro-fg-default-40);
+  --spiro-bg-blend: var(--spiro-bg-inverse-6);
+  --spiro-border-blend: var(--spiro-border-blend-20);
+
   /* ---------- Spacing ---------- */
   --spiro-space-0: 0px;
   --spiro-space-1: 4px;
@@ -509,15 +519,16 @@
   --spiro-fg-default: #FBFAF7;
   --spiro-fg-muted: #A1A1AA;
   --spiro-fg-on-inverse: #18181B;
-  --spiro-fg-muted-blend: #FBFAF799;
-  --spiro-fg-subtle-blend: #FBFAF766;
+  --spiro-fg-default-80: #FBFAF7CC;
+  --spiro-fg-default-60: #FBFAF799;
+  --spiro-fg-default-40: #FBFAF766;
   --spiro-fg-contrast: #000000;
   --spiro-bg-canvas: #0F0E25;
   --spiro-bg-default: #FBFAF7;
   --spiro-bg-subtle: #1A1833;
   --spiro-bg-muted: #27272A;
   --spiro-bg-inverse: #FBFAF7;
-  --spiro-bg-blend: #FBFAF70F;
+  --spiro-bg-inverse-6: #FBFAF70F;
   --spiro-bg-contrast: #000000;
   --spiro-border-subtle: #18181B;
   --spiro-border-default: #27272A;

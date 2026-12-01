@@ -73,7 +73,19 @@
         "$type": "color",
         "$value": "#18181b"
       },
-      "muted-blend": {
+      "default-80": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "color",
+        "$value": "#18181bcc"
+      },
+      "default-60": {
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -85,7 +97,7 @@
         "$type": "color",
         "$value": "#18181b99"
       },
-      "subtle-blend": {
+      "default-40": {
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -96,6 +108,42 @@
         },
         "$type": "color",
         "$value": "#18181b66"
+      },
+      "onAccent-80": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "color",
+        "$value": "#fbfaf7cc"
+      },
+      "onAccent-60": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "color",
+        "$value": "#fbfaf799"
+      },
+      "onAccent-40": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "color",
+        "$value": "#fbfaf766"
       },
       "contrast": {
         "$extensions": {
@@ -195,7 +243,7 @@
         "$type": "color",
         "$value": "#0f0e25"
       },
-      "blend": {
+      "inverse-6": {
         "$extensions": {
           "com.figma.scopes": [
             "FRAME_FILL",
@@ -351,7 +399,7 @@
         "$type": "color",
         "$value": "#d4d4d8"
       },
-      "blend": {
+      "blend-20": {
         "$extensions": {
           "com.figma.scopes": [
             "STROKE_COLOR"
@@ -4319,7 +4367,19 @@
         "$type": "color",
         "$value": "#18181b"
       },
-      "muted-blend": {
+      "default-80": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "color",
+        "$value": "#fbfaf7cc"
+      },
+      "default-60": {
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -4331,7 +4391,43 @@
         "$type": "color",
         "$value": "#fbfaf799"
       },
-      "subtle-blend": {
+      "default-40": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "color",
+        "$value": "#fbfaf766"
+      },
+      "onAccent-80": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "color",
+        "$value": "#fbfaf7cc"
+      },
+      "onAccent-60": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "SHAPE_FILL",
+            "TEXT_FILL",
+            "STROKE_COLOR"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "color",
+        "$value": "#fbfaf799"
+      },
+      "onAccent-40": {
         "$extensions": {
           "com.figma.scopes": [
             "SHAPE_FILL",
@@ -4441,7 +4537,7 @@
         "$type": "color",
         "$value": "#fbfaf7"
       },
-      "blend": {
+      "inverse-6": {
         "$extensions": {
           "com.figma.scopes": [
             "FRAME_FILL",
@@ -4597,7 +4693,7 @@
         "$type": "color",
         "$value": "#3f3f46"
       },
-      "blend": {
+      "blend-20": {
         "$extensions": {
           "com.figma.scopes": [
             "STROKE_COLOR"

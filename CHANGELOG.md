@@ -2,6 +2,34 @@
 
 All notable changes are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/) and the project follows [SemVer](https://semver.org/).
 
+## 0.17.0 — 2026-12-01
+
+### Breaking — alpha tokens renamed to put the opacity in the name
+A see-through (alpha) colour token is now named after the solid token it's based on, plus its opacity %: `fg/default-60` is `fg/default` at 60%, and `fg/onAccent-80` is `fg/onAccent` at 80%. The one exception is `border/blend-20`: no solid border token has its colour (`#71717A`), so it keeps "blend" in its name. Solid colours keep their role names (`fg/muted`, `fg/subtle`). This also ends the confusion between `fg/muted` (solid grey) and `fg/muted-blend` (60% of `fg/default`).
+
+| 0.16.0 | 0.17.0 | Value (Light / Dark) |
+| --- | --- | --- |
+| `fg/muted-blend` | `fg/default-60` | `#18181B` 60% / `#FBFAF7` 60% |
+| `fg/subtle-blend` | `fg/default-40` | `#18181B` 40% / `#FBFAF7` 40% |
+| `bg/blend` | `bg/inverse-6` | `#0F0E25` 6% / `#FBFAF7` 6% |
+| `border/blend` | `border/blend-20` | `#71717A` 20% / same |
+
+- **CSS:** the old variable names (`--spiro-fg-muted-blend`, `--spiro-fg-subtle-blend`, `--spiro-bg-blend`, `--spiro-border-blend`) still work as deprecated aliases that point at the new variables. They will be removed in 0.18.0.
+- **JS and Tailwind:** the old names are gone. Rename `colorFgMutedBlend` to `colorFgDefault60`, and do the same for the others.
+- **Figma:** the variables were renamed in place, so their keys and every existing binding carry over. Files that use the library pick up the new names when they accept the library update.
+
+### Added
+- `fg/default-80`: `fg/default` at 80% (`#18181BCC` Light / `#FBFAF7CC` Dark). Secondary text that needs more contrast than `fg/default-60` (8.4–9.4:1 on cream).
+- `fg/onAccent-80`, `fg/onAccent-60` and `fg/onAccent-40`: `#FBFAF7` at 80%, 60% and 40%, the same in Light and Dark. Use them for secondary text on dark or brand-coloured surfaces, where `fg/onAccent` is the primary text. They're needed because the `fg/default-*` tokens flip to dark text in Light mode, so they can't be used on dark cards. Scopes match `fg/onAccent` (text fill, shape fill, stroke).
+  - `fg/onAccent-80` is for body text. It passes WCAG AA on every dark card, with the lowest at about 4.7:1 on `#2E57B4`. At 75% it would drop to about 4.1:1 and fail, so don't go lower. It's first used for the subtext on the Consumer App "For you" offer cards.
+  - `fg/onAccent-60` is for large text and icons only. It's 3.2–3.4:1 on `#2E57B4` and the accent blue.
+  - `fg/onAccent-40` is decorative only (dividers, inactive marks).
+  - CSS `--spiro-fg-on-accent-80/60/40`, JS `colorFgOnAccent80/60/40`, Tailwind `text-fg-onAccent-80`.
+- All of these are also in the Figma library "Design System – Consumer Side", in the Color collection.
+
+### Changed
+- Version 0.16.0 → 0.17.0 for all packages. `@aslicopper/react` now depends on `@aslicopper/tokens@^0.17.0`.
+
 ## 0.16.0 — 2026-04-25
 
 Initial public bundle. Everything below was promoted from the in-house preview build.
