@@ -8,9 +8,9 @@ Single source of truth for the Spiro brand — colors, typography, spacing, shad
 | ---------------------- | ---------------------------------------------------------------- |
 | **`@aslicopper/tokens`**    | CSS variables, JS/TS constants, W3C tokens.json, Tailwind preset |
 | **`@aslicopper/react`**     | React components (`Button`, more coming) styled with the tokens  |
-| **`@aslicopper/figma-plugin`** | Plugin .zip that imports the system into Figma Variables + Styles + Components |
+| **`@aslicopper/figma-plugin`** | Plugin .zip that imports the system into Figma (**outdated**, see below) |
 
-All three read from the same `figma-import.json`. One edit propagates to code, Figma, and W3C tools.
+Code packages are generated from `figma-import.json`. The Figma library file is kept in step with it directly (see [Figma ↔ repo sync](#figma--repo-sync)).
 
 ## Install
 
@@ -77,7 +77,35 @@ The `Publish` GitHub Action builds every package, pushes to GitHub Packages, and
 
 ## Editing tokens
 
-The source of truth is `packages/tokens/src/figma-import.json`. Edit it, run `npm run build:tokens`, commit. The Figma plugin reads the same file — designers re-run the plugin to pick up the same change.
+The source of truth for code is `packages/tokens/src/figma-import.json`. Edit it, run `npm run build:tokens`, commit. Then make the same change in the Figma library file (see below).
+
+## Figma ↔ repo sync
+
+Figma library: [Design System – Consumer Side](https://www.figma.com/design/TwQ505jga5Nz5zJAVPmD8s/Design-System---Consumer-Side)
+
+The importer plugin in `packages/figma-plugin` is outdated (its tokens are frozen at 0.16.0), so don't re-run it against the library. Keep the two in step directly instead:
+
+- **Figma → repo:** read variables and text styles through the Figma MCP and update `figma-import.json`.
+- **Repo → Figma:** write variables and styles through the Figma MCP, or add them by hand.
+- **Font limit:** Clash Grotesk isn't uploaded to the Figma organisation, so automated tools can't create or edit display styles. Add those by hand until it's uploaded. DM Sans and Kalam work.
+
+Status as of 2026-12-01:
+
+| Area | State |
+| --- | --- |
+| Variables (colour, spacing, radius, stroke, opacity: 388) | Identical in Figma and repo |
+| Text styles (39) | Identical in Figma and repo, except `display-72`'s letter spacing, which is −2px in Figma and −2% in the repo. Figma needs fixing. |
+| Effect styles (9), gradient paint styles (45) | Same names |
+| Typography variables (`fontSize/*`, `fontFamily/*` …) | In `tokens-studio.json`, not `figma-import.json` |
+| Components | 14 in both, plus 3 that exist only in Figma (below) |
+
+Components in Figma that aren't in the repo yet:
+
+| Component | Variants | Notes |
+| --- | --- | --- |
+| Top Nav | Default, Zero balance, Variant3 | 375×72. Avatar, Spiro wordmark and wallet pill |
+| Wallet Chip | Alert = No / Yes | White pill with wallet icon and "KES" amount. Alert adds a `danger/default` dot |
+| Toast (compact) | Generic, Info, Success, Alert, Error | Dark pill with a tone icon. Separate from the 360px Toast with a close button |
 
 ## Repository layout
 

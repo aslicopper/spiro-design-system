@@ -170,12 +170,17 @@ def bg_row(tint, steps):
 # intentionally terse so Kalam's character shows without filler.
 TYPE_ROLES = [
     # (group, token, sample, family, weight, size, lh, tracking)
-    # Mirrors the Figma text-style import exactly — 28 numeric-named roles.
+    # Mirrors the Figma text-style import exactly — 39 roles.
     ("Display",  "display-72", "Display 72",              "Clash Grotesk", "Semibold 600", "72", "1.05", "-2%"),
     ("Display",  "display-56", "Display 56",              "Clash Grotesk", "Semibold 600", "56", "1.08", "-2%"),
     ("Display",  "display-44", "Display 44",              "Clash Grotesk", "Semibold 600", "44", "1.10", "-2%"),
     ("Display",  "display-36", "Display 36",              "Clash Grotesk", "Semibold 600", "36", "1.15", "-2%"),
     ("Display",  "display-30", "Display 30",              "Clash Grotesk", "Semibold 600", "30", "1.20", "-2%"),
+    ("Display",  "display-28", "Display 28",              "Clash Grotesk", "Semibold 600", "28", "1.27", "-2%"),
+    ("Display",  "display-24", "Display 24",              "Clash Grotesk", "Semibold 600", "24", "1.30", "-2%"),
+    ("Display",  "display-20", "Display 20",              "Clash Grotesk", "Semibold 600", "20", "1.35", "-2%"),
+    ("Display",  "display-18", "Display 18",              "Clash Grotesk", "Semibold 600", "18", "1.40", "-2%"),
+    ("Display",  "display-16", "Display 16",              "Clash Grotesk", "Semibold 600", "16", "1.40", "-2%"),
 
     ("Heading",  "heading-40", "Heading 40",              "DM Sans",       "SemiBold 600", "40", "1.15", "-2%"),
     ("Heading",  "heading-36", "Heading 36",              "DM Sans",       "SemiBold 600", "36", "1.20", "-2%"),
@@ -185,6 +190,7 @@ TYPE_ROLES = [
     ("Heading",  "heading-20", "Heading 20",              "DM Sans",       "SemiBold 600", "20", "1.35", "-2%"),
     ("Heading",  "heading-18", "Heading 18",              "DM Sans",       "SemiBold 600", "18", "1.40", "-2%"),
     ("Heading",  "heading-16", "Heading 16",              "DM Sans",       "SemiBold 600", "16", "1.40", "-2%"),
+    ("Heading",  "heading-14", "Heading 14",              "DM Sans",       "SemiBold 600", "14", "1.53", "-2%"),
 
     ("Body",     "body-24",    "The quick brown fox jumps over the lazy dog.", "DM Sans", "Regular 400", "24", "1.50", "-2%"),
     ("Body",     "body-20",    "The quick brown fox jumps over the lazy dog.", "DM Sans", "Regular 400", "20", "1.50", "-2%"),
@@ -202,6 +208,14 @@ TYPE_ROLES = [
     ("Button",   "button-20",  "Click me",                "DM Sans",       "SemiBold 600", "20", "1.0", "-2%"),
     ("Button",   "button-18",  "Click me",                "DM Sans",       "SemiBold 600", "18", "1.0", "-2%"),
     ("Button",   "button-16",  "Click me",                "DM Sans",       "SemiBold 600", "16", "1.0", "-2%"),
+    ("Button",   "button-14",  "Click me",                "DM Sans",       "SemiBold 600", "14", "1.07", "-2%"),
+
+    # Vertical trim — DM Sans SemiBold, trimmed to cap height + baseline so
+    # single-line text centres optically beside an icon or inside a pill.
+    ("Vertical trim", "vertical-trim-12", "Battery 84%", "DM Sans", "SemiBold 600", "12", "1.0 · cap trim", "-2%"),
+    ("Vertical trim", "vertical-trim-14", "Battery 84%", "DM Sans", "SemiBold 600", "14", "1.0 · cap trim", "-2%"),
+    ("Vertical trim", "vertical-trim-16", "Battery 84%", "DM Sans", "SemiBold 600", "16", "1.0 · cap trim", "-2%"),
+    ("Vertical trim", "vertical-trim-18", "Battery 84%", "DM Sans", "SemiBold 600", "18", "1.0 · cap trim", "-2%"),
 
     # Quote — Kalam (Regular for 24/36, Bold for 20)
     ("Quote",    "quote-36",   "Handwritten 36",          "Kalam",         "Regular 400",  "36", "1.30", "-2%"),
@@ -1463,6 +1477,11 @@ p  { margin: 0 0 12px 0; color: var(--spiro-fg-default); }
 .t-sample--display-44 { font-family: var(--spiro-font-display); font-weight: 600; font-size: 44px; line-height: 1.10; }
 .t-sample--display-36 { font-family: var(--spiro-font-display); font-weight: 600; font-size: 36px; line-height: 1.15; }
 .t-sample--display-30 { font-family: var(--spiro-font-display); font-weight: 600; font-size: 30px; line-height: 1.20; }
+.t-sample--display-28 { font-family: var(--spiro-font-display); font-weight: 600; font-size: 28px; line-height: 1.27; }
+.t-sample--display-24 { font-family: var(--spiro-font-display); font-weight: 600; font-size: 24px; line-height: 1.30; }
+.t-sample--display-20 { font-family: var(--spiro-font-display); font-weight: 600; font-size: 20px; line-height: 1.35; }
+.t-sample--display-18 { font-family: var(--spiro-font-display); font-weight: 600; font-size: 18px; line-height: 1.40; }
+.t-sample--display-16 { font-family: var(--spiro-font-display); font-weight: 600; font-size: 16px; line-height: 1.40; }
 /* Heading — DM Sans SemiBold, -2% tracking */
 .t-sample--heading-40 { font-family: var(--spiro-font-sans);    font-weight: 600; font-size: 40px; line-height: 1.15; }
 .t-sample--heading-36 { font-family: var(--spiro-font-sans);    font-weight: 600; font-size: 36px; line-height: 1.20; }
@@ -1472,6 +1491,7 @@ p  { margin: 0 0 12px 0; color: var(--spiro-fg-default); }
 .t-sample--heading-20 { font-family: var(--spiro-font-sans);    font-weight: 600; font-size: 20px; line-height: 1.35; }
 .t-sample--heading-18 { font-family: var(--spiro-font-sans);    font-weight: 600; font-size: 18px; line-height: 1.40; }
 .t-sample--heading-16 { font-family: var(--spiro-font-sans);    font-weight: 600; font-size: 16px; line-height: 1.40; }
+.t-sample--heading-14 { font-family: var(--spiro-font-sans);    font-weight: 600; font-size: 14px; line-height: 1.53; }
 /* Body — DM Sans Regular */
 .t-sample--body-24    { font-family: var(--spiro-font-sans);    font-weight: 400; font-size: 24px; line-height: 1.50; }
 .t-sample--body-20    { font-family: var(--spiro-font-sans);    font-weight: 400; font-size: 20px; line-height: 1.50; }
@@ -1487,6 +1507,12 @@ p  { margin: 0 0 12px 0; color: var(--spiro-fg-default); }
 .t-sample--button-20  { font-family: var(--spiro-font-sans); font-weight: 600; font-size: 20px; line-height: 1.0; }
 .t-sample--button-18  { font-family: var(--spiro-font-sans); font-weight: 600; font-size: 18px; line-height: 1.0; }
 .t-sample--button-16  { font-family: var(--spiro-font-sans); font-weight: 600; font-size: 16px; line-height: 1.0; }
+.t-sample--button-14  { font-family: var(--spiro-font-sans); font-weight: 600; font-size: 14px; line-height: 1.07; }
+/* Vertical trim — cap-height to baseline (CSS text-box; Figma leadingTrim CAP_HEIGHT) */
+.t-sample--vertical-trim-12 { font-family: var(--spiro-font-sans); font-weight: 600; font-size: 12px; line-height: 1.0; text-box: trim-both cap alphabetic; }
+.t-sample--vertical-trim-14 { font-family: var(--spiro-font-sans); font-weight: 600; font-size: 14px; line-height: 1.0; text-box: trim-both cap alphabetic; }
+.t-sample--vertical-trim-16 { font-family: var(--spiro-font-sans); font-weight: 600; font-size: 16px; line-height: 1.0; text-box: trim-both cap alphabetic; }
+.t-sample--vertical-trim-18 { font-family: var(--spiro-font-sans); font-weight: 600; font-size: 18px; line-height: 1.0; text-box: trim-both cap alphabetic; }
 /* Quote — Kalam (Regular for 24/36, Bold for 20) */
 .t-sample--quote-36   { font-family: var(--spiro-font-accent); font-weight: 400; font-size: 36px; line-height: 1.30; }
 .t-sample--quote-24   { font-family: var(--spiro-font-accent); font-weight: 400; font-size: 24px; line-height: 1.40; }
