@@ -93,7 +93,7 @@ The dist files are built from `src/figma-import.json`:
 npm run build
 ```
 
-Edit `src/figma-import.json`, run `npm run build`, commit both. The Figma plugin (in `@aslicopper/figma-plugin`) reads the same source file to update the Figma library.
+Edit `src/figma-import.json`, run `npm run build`, commit both. Then make the same change in the Figma library file; see "Figma ↔ repo sync" in the root README.
 
 ## Contents
 

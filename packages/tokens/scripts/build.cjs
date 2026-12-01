@@ -162,6 +162,21 @@ if (buckets.color.Light.length) {
   for (const t of buckets.color.Light) lines.push(`  ${cssName(t.path)}: ${normColor(t.value)};`);
   lines.push('');
 }
+
+// Deprecated CSS names from 0.16.0, kept as aliases so existing stylesheets
+// keep working. They point at the new var(), so they theme-flip with it.
+// Remove in 0.18.0.
+const DEPRECATED_CSS_ALIASES = {
+  '--spiro-fg-muted-blend': '--spiro-fg-default-60',
+  '--spiro-fg-subtle-blend': '--spiro-fg-default-40',
+  '--spiro-bg-blend': '--spiro-bg-inverse-6',
+  '--spiro-border-blend': '--spiro-border-blend-20',
+};
+lines.push('  /* ---------- Deprecated aliases (removed in 0.18.0) ---------- */');
+for (const [oldName, newName] of Object.entries(DEPRECATED_CSS_ALIASES)) {
+  lines.push(`  ${oldName}: var(${newName});`);
+}
+lines.push('');
 if (buckets.spacing.length) {
   lines.push('  /* ---------- Spacing ---------- */');
   for (const t of buckets.spacing) lines.push(`  ${cssName(t.path)}: ${t.value};`);

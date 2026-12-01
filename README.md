@@ -1,6 +1,6 @@
 # Spiro Design System
 
-Single source of truth for the Spiro brand — colors, typography, spacing, shadows, gradients, and 14 components — distributed as npm packages, a Figma plugin, and W3C-spec JSON.
+Single source of truth for the Spiro brand — colors, typography, spacing, shadows, gradients, and 14 components — distributed as npm packages and W3C-spec JSON, and mirrored in the Figma library file.
 
 ## Packages
 
@@ -8,9 +8,8 @@ Single source of truth for the Spiro brand — colors, typography, spacing, shad
 | ---------------------- | ---------------------------------------------------------------- |
 | **`@aslicopper/tokens`**    | CSS variables, JS/TS constants, W3C tokens.json, Tailwind preset |
 | **`@aslicopper/react`**     | React components (`Button`, more coming) styled with the tokens  |
-| **`@aslicopper/figma-plugin`** | Plugin .zip that imports the system into Figma Variables + Styles + Components |
 
-All three read from the same `figma-import.json`. One edit propagates to code, Figma, and W3C tools.
+Code packages are generated from `figma-import.json`. The Figma library file is kept in step with it directly (see [Figma ↔ repo sync](#figma--repo-sync)).
 
 ## Install
 
@@ -73,11 +72,39 @@ export const App = () => <Button variant="primary">Swap battery</Button>;
 git tag v0.17.0 && git push --tags
 ```
 
-The `Publish` GitHub Action builds every package, pushes to GitHub Packages, and attaches the Figma plugin .zip to the GitHub Release.
+The `Publish` GitHub Action builds every package, pushes to GitHub Packages, and creates a GitHub Release with generated notes.
 
 ## Editing tokens
 
-The source of truth is `packages/tokens/src/figma-import.json`. Edit it, run `npm run build:tokens`, commit. The Figma plugin reads the same file — designers re-run the plugin to pick up the same change.
+The source of truth for code is `packages/tokens/src/figma-import.json`. Edit it, run `npm run build:tokens`, commit. Then make the same change in the Figma library file (see below).
+
+## Figma ↔ repo sync
+
+Figma library: [Design System – Consumer Side](https://www.figma.com/design/TwQ505jga5Nz5zJAVPmD8s/Design-System---Consumer-Side)
+
+There's no import plugin; it was removed in 0.17.0. Keep the two in step directly instead:
+
+- **Figma → repo:** read variables and text styles through the Figma MCP and update `figma-import.json`.
+- **Repo → Figma:** write variables and styles through the Figma MCP, or add them by hand.
+- **Font limit:** Clash Grotesk isn't uploaded to the Figma organisation, so automated tools can't create or edit display styles. Add those by hand until it's uploaded. DM Sans and Kalam work.
+
+Status as of 2026-12-01:
+
+| Area | State |
+| --- | --- |
+| Variables (colour, spacing, radius, stroke, opacity: 392) | Identical in Figma and repo |
+| Text styles (39) | Identical in Figma and repo, except `display-72`'s letter spacing, which is −2px in Figma and −2% in the repo. Figma needs fixing. |
+| Effect styles (9), gradient paint styles (45) | Same names |
+| Typography variables (`fontSize/*`, `fontFamily/*` …) | In `tokens-studio.json`, not `figma-import.json` |
+| Components | 14 in both, plus 3 that exist only in Figma (below) |
+
+Components in Figma that aren't in the repo yet:
+
+| Component | Variants | Notes |
+| --- | --- | --- |
+| Top Nav | Default, Zero balance, Variant3 | 375×72. Avatar, Spiro wordmark and wallet pill |
+| Wallet Chip | Alert = No / Yes | White pill with wallet icon and "KES" amount. Alert adds a `danger/default` dot |
+| Toast (compact) | Generic, Info, Success, Alert, Error | Dark pill with a tone icon. Separate from the 360px Toast with a close button |
 
 ## Repository layout
 
@@ -90,8 +117,8 @@ spiro-design-system/
 │   │   └── dist/            # generated: tokens.css/.js/.cjs/.json/.d.ts + tailwind preset
 │   ├── react/               # @aslicopper/react
 │   │   └── src/Button/
-│   └── figma-plugin/        # @aslicopper/figma-plugin
-│       └── spiro-figma-importer.zip
+│   └── preview/             # @aslicopper/preview (private visual preview site)
+│       └── scripts/build.py
 ├── .github/workflows/publish.yml
 └── package.json             # npm workspaces root
 ```

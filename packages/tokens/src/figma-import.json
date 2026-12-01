@@ -55,7 +55,12 @@
     "opacity/56",
     "opacity/72",
     "opacity/88",
-    "accent/active"
+    "accent/active",
+    "fg/muted-blend",
+    "fg/subtle-blend",
+    "fg/onAccent-blend",
+    "bg/blend",
+    "border/blend"
   ],
   "obsoleteTextStyles": [
     "display-xl",
@@ -166,7 +171,20 @@
           }
         },
         {
-          "name": "fg/muted-blend",
+          "name": "fg/default-80",
+          "type": "COLOR",
+          "scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "Light": "#18181BCC",
+            "Dark": "#FBFAF7CC"
+          }
+        },
+        {
+          "name": "fg/default-60",
           "type": "COLOR",
           "scopes": [
             "TEXT_FILL",
@@ -179,7 +197,7 @@
           }
         },
         {
-          "name": "fg/subtle-blend",
+          "name": "fg/default-40",
           "type": "COLOR",
           "scopes": [
             "TEXT_FILL",
@@ -188,6 +206,45 @@
           ],
           "valuesByMode": {
             "Light": "#18181B66",
+            "Dark": "#FBFAF766"
+          }
+        },
+        {
+          "name": "fg/onAccent-80",
+          "type": "COLOR",
+          "scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "Light": "#FBFAF7CC",
+            "Dark": "#FBFAF7CC"
+          }
+        },
+        {
+          "name": "fg/onAccent-60",
+          "type": "COLOR",
+          "scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "Light": "#FBFAF799",
+            "Dark": "#FBFAF799"
+          }
+        },
+        {
+          "name": "fg/onAccent-40",
+          "type": "COLOR",
+          "scopes": [
+            "TEXT_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "Light": "#FBFAF766",
             "Dark": "#FBFAF766"
           }
         },
@@ -296,7 +353,7 @@
           }
         },
         {
-          "name": "bg/blend",
+          "name": "bg/inverse-6",
           "type": "COLOR",
           "scopes": [
             "FRAME_FILL",
@@ -381,7 +438,7 @@
           }
         },
         {
-          "name": "border/blend",
+          "name": "border/blend-20",
           "type": "COLOR",
           "scopes": [
             "STROKE_COLOR"
@@ -5118,6 +5175,96 @@
       }
     },
     {
+      "name": "display-28",
+      "fontFamily": "Clash Grotesk",
+      "fontStyle": "Semibold",
+      "fontStyleFallbacks": [
+        "SemiBold",
+        "Regular"
+      ],
+      "fontSize": 28.0,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 35.6
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": -2.0
+      }
+    },
+    {
+      "name": "display-24",
+      "fontFamily": "Clash Grotesk",
+      "fontStyle": "Semibold",
+      "fontStyleFallbacks": [
+        "SemiBold",
+        "Regular"
+      ],
+      "fontSize": 24.0,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 31.2
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": -2.0
+      }
+    },
+    {
+      "name": "display-20",
+      "fontFamily": "Clash Grotesk",
+      "fontStyle": "Semibold",
+      "fontStyleFallbacks": [
+        "SemiBold",
+        "Regular"
+      ],
+      "fontSize": 20.0,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 27.0
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": -2.0
+      }
+    },
+    {
+      "name": "display-18",
+      "fontFamily": "Clash Grotesk",
+      "fontStyle": "Semibold",
+      "fontStyleFallbacks": [
+        "SemiBold",
+        "Regular"
+      ],
+      "fontSize": 18.0,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 25.2
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": -2.0
+      }
+    },
+    {
+      "name": "display-16",
+      "fontFamily": "Clash Grotesk",
+      "fontStyle": "Semibold",
+      "fontStyleFallbacks": [
+        "SemiBold",
+        "Regular"
+      ],
+      "fontSize": 16.0,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 22.4
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": -2.0
+      }
+    },
+    {
       "name": "heading-40",
       "fontFamily": "DM Sans",
       "fontStyle": "SemiBold",
@@ -5247,6 +5394,23 @@
       "lineHeight": {
         "unit": "PIXELS",
         "value": 22.4
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": -2.0
+      }
+    },
+    {
+      "name": "heading-14",
+      "fontFamily": "DM Sans",
+      "fontStyle": "SemiBold",
+      "fontStyleFallbacks": [
+        "Regular"
+      ],
+      "fontSize": 14.0,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 21.4
       },
       "letterSpacing": {
         "unit": "PERCENT",
@@ -5447,6 +5611,99 @@
         "unit": "PERCENT",
         "value": -2.0
       }
+    },
+    {
+      "name": "button-14",
+      "fontFamily": "DM Sans",
+      "fontStyle": "SemiBold",
+      "fontStyleFallbacks": [
+        "Regular"
+      ],
+      "fontSize": 14.0,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 15.0
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": -2.0
+      }
+    },
+    {
+      "name": "vertical-trim-12",
+      "fontFamily": "DM Sans",
+      "fontStyle": "SemiBold",
+      "fontStyleFallbacks": [
+        "Regular"
+      ],
+      "fontSize": 12.0,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 12.0
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": -2.0
+      },
+      "leadingTrim": "CAP_HEIGHT",
+      "description": "Single-line text beside an icon or inside a pill. Trimmed to cap height and baseline so the letters centre optically."
+    },
+    {
+      "name": "vertical-trim-14",
+      "fontFamily": "DM Sans",
+      "fontStyle": "SemiBold",
+      "fontStyleFallbacks": [
+        "Regular"
+      ],
+      "fontSize": 14.0,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 14.0
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": -2.0
+      },
+      "leadingTrim": "CAP_HEIGHT",
+      "description": "Single-line text beside an icon or inside a pill. Trimmed to cap height and baseline so the letters centre optically."
+    },
+    {
+      "name": "vertical-trim-16",
+      "fontFamily": "DM Sans",
+      "fontStyle": "SemiBold",
+      "fontStyleFallbacks": [
+        "Regular"
+      ],
+      "fontSize": 16.0,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 16.0
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": -2.0
+      },
+      "leadingTrim": "CAP_HEIGHT",
+      "description": "Single-line text beside an icon or inside a pill. Trimmed to cap height and baseline so the letters centre optically."
+    },
+    {
+      "name": "vertical-trim-18",
+      "fontFamily": "DM Sans",
+      "fontStyle": "SemiBold",
+      "fontStyleFallbacks": [
+        "Regular"
+      ],
+      "fontSize": 18.0,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 18.0
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": -2.0
+      },
+      "leadingTrim": "CAP_HEIGHT",
+      "description": "Single-line text beside an icon or inside a pill. Trimmed to cap height and baseline so the letters centre optically."
     },
     {
       "name": "quote-36",
