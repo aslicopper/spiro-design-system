@@ -202,9 +202,7 @@ TYPE_ROLES = [
     # Label — DM Sans SemiBold, 0% letter-spacing, ALL CAPS
     ("Label",    "label-18",   "BUTTON LABEL",            "DM Sans",       "SemiBold 600", "18", "1.10", "0%"),
     ("Label",    "label-14",   "UPPERCASE LABEL",         "DM Sans",       "SemiBold 600", "14", "1.10", "0%"),
-    ("Label",    "label-14-regular", "UPPERCASE LABEL",   "DM Sans",       "Regular 400",  "14", "1.0 · cap trim", "0%"),
     ("Label",    "label-12",   "LABEL",                   "DM Sans",       "SemiBold 600", "12", "1.10", "0%"),
-    ("Label",    "label-12-regular", "LABEL",             "DM Sans",       "Regular 400",  "12", "1.0 · cap trim", "0%"),
 
     # Button — DM Sans SemiBold
     ("Button",   "button-20",  "Click me",                "DM Sans",       "SemiBold 600", "20", "1.0", "-2%"),
@@ -212,10 +210,12 @@ TYPE_ROLES = [
     ("Button",   "button-16",  "Click me",                "DM Sans",       "SemiBold 600", "16", "1.0", "-2%"),
     ("Button",   "button-14",  "Click me",                "DM Sans",       "SemiBold 600", "14", "1.07", "-2%"),
 
-    # Vertical trim — DM Sans SemiBold, trimmed to cap height + baseline so
+    # Vertical trim — DM Sans SemiBold (and Regular for 12/14), trimmed to cap height + baseline so
     # single-line text centres optically beside an icon or inside a pill.
     ("Vertical trim", "vertical-trim-12", "Battery 84%", "DM Sans", "SemiBold 600", "12", "1.0 · cap trim", "-2%"),
+    ("Vertical trim", "vertical-trim-12-regular", "Battery 84%", "DM Sans", "Regular 400", "12", "1.0 · cap trim", "-2%"),
     ("Vertical trim", "vertical-trim-14", "Battery 84%", "DM Sans", "SemiBold 600", "14", "1.0 · cap trim", "-2%"),
+    ("Vertical trim", "vertical-trim-14-regular", "Battery 84%", "DM Sans", "Regular 400", "14", "1.0 · cap trim", "-2%"),
     ("Vertical trim", "vertical-trim-16", "Battery 84%", "DM Sans", "SemiBold 600", "16", "1.0 · cap trim", "-2%"),
     ("Vertical trim", "vertical-trim-18", "Battery 84%", "DM Sans", "SemiBold 600", "18", "1.0 · cap trim", "-2%"),
 
@@ -1525,9 +1525,7 @@ p  { margin: 0 0 12px 0; color: var(--spiro-fg-default); }
 /* Label — DM Sans SemiBold, 0% tracking, ALL CAPS */
 .t-sample--label-18   { font-family: var(--spiro-font-sans); font-weight: 600; font-size: 18px; line-height: 1.10; letter-spacing: 0; text-transform: uppercase; }
 .t-sample--label-14   { font-family: var(--spiro-font-sans); font-weight: 600; font-size: 14px; line-height: 1.10; letter-spacing: 0; text-transform: uppercase; }
-.t-sample--label-14-regular { font-family: var(--spiro-font-sans); font-weight: 400; font-size: 14px; line-height: 1.0; letter-spacing: 0; text-transform: uppercase; text-box: trim-both cap alphabetic; }
 .t-sample--label-12   { font-family: var(--spiro-font-sans); font-weight: 600; font-size: 12px; line-height: 1.10; letter-spacing: 0; text-transform: uppercase; }
-.t-sample--label-12-regular { font-family: var(--spiro-font-sans); font-weight: 400; font-size: 12px; line-height: 1.0; letter-spacing: 0; text-transform: uppercase; text-box: trim-both cap alphabetic; }
 /* Button — DM Sans SemiBold */
 .t-sample--button-20  { font-family: var(--spiro-font-sans); font-weight: 600; font-size: 20px; line-height: 1.0; }
 .t-sample--button-18  { font-family: var(--spiro-font-sans); font-weight: 600; font-size: 18px; line-height: 1.0; }
@@ -1535,7 +1533,9 @@ p  { margin: 0 0 12px 0; color: var(--spiro-fg-default); }
 .t-sample--button-14  { font-family: var(--spiro-font-sans); font-weight: 600; font-size: 14px; line-height: 1.07; }
 /* Vertical trim — cap-height to baseline (CSS text-box; Figma leadingTrim CAP_HEIGHT) */
 .t-sample--vertical-trim-12 { font-family: var(--spiro-font-sans); font-weight: 600; font-size: 12px; line-height: 1.0; text-box: trim-both cap alphabetic; }
+.t-sample--vertical-trim-12-regular { font-family: var(--spiro-font-sans); font-weight: 400; font-size: 12px; line-height: 1.0; text-box: trim-both cap alphabetic; }
 .t-sample--vertical-trim-14 { font-family: var(--spiro-font-sans); font-weight: 600; font-size: 14px; line-height: 1.0; text-box: trim-both cap alphabetic; }
+.t-sample--vertical-trim-14-regular { font-family: var(--spiro-font-sans); font-weight: 400; font-size: 14px; line-height: 1.0; text-box: trim-both cap alphabetic; }
 .t-sample--vertical-trim-16 { font-family: var(--spiro-font-sans); font-weight: 600; font-size: 16px; line-height: 1.0; text-box: trim-both cap alphabetic; }
 .t-sample--vertical-trim-18 { font-family: var(--spiro-font-sans); font-weight: 600; font-size: 18px; line-height: 1.0; text-box: trim-both cap alphabetic; }
 /* Quote — Kalam (Regular for 24/36, Bold for 20) */

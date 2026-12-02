@@ -2,6 +2,11 @@
 
 All notable changes are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/) and the project follows [SemVer](https://semver.org/).
 
+## 0.18.1 — 2026-12-02
+
+### Fixed
+- The Regular-weight trimmed text styles added in 0.18.0 were made by mistake as uppercase labels (`label-12-regular`, `label-14-regular`). They are now `vertical-trim-12-regular` and `vertical-trim-14-regular`: Regular versions of `vertical-trim-12` and `vertical-trim-14`, in normal case with −2% letter spacing, line height equal to font size, trimmed to cap height and baseline. In Figma the two styles were renamed in place, so anything already using them keeps the link and picks up the change with the next library update. There are still 41 text styles.
+
 ## 0.18.0 — 2026-12-02
 
 ### Breaking — deprecated CSS aliases removed
