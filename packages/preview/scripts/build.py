@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Build library/preview.html — the v0.17 single-file visual spec.
+Build library/preview.html — the v0.18 single-file visual spec.
 
 Design goals
 ------------
@@ -2197,7 +2197,7 @@ PAGE = r"""<!doctype html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Spiro Design System · v0.17</title>
+<title>Spiro Design System · v0.18</title>
 <style>{fonts}</style>
 <style>{tokens}</style>
 <style>{buttons}</style>
@@ -2211,7 +2211,7 @@ PAGE = r"""<!doctype html>
     <span class="nav__logo" aria-hidden="true"></span>
     Spiro Design System
   </a>
-  <span class="nav__version">v0.17</span>
+  <span class="nav__version">v0.18</span>
   <div class="nav__spacer"></div>
   <button id="themeToggle" class="nav__action" aria-label="Toggle colour theme">
     <span id="themeToggleLabel">Dark mode</span>
@@ -2274,7 +2274,7 @@ PAGE = r"""<!doctype html>
         Primitives, components, icons, and patterns. Token-driven, theme-ready, WCAG-AA throughout.
       </p>
       <p class="hero__note">
-        <span class="hero__note-tag">v0.17 · evolving foundation</span>
+        <span class="hero__note-tag">v0.18 · evolving foundation</span>
         <span class="hero__note-body">Foundations are stable — colour, typography, spacing, shadows, gradients, the Button component. The system will keep evolving as you build with us. If something is missing, open an issue on the repo and we'll fold it in.</span>
       </p>
       <div class="hero__pills">

@@ -1,6 +1,6 @@
 {
   "name": "@aslicopper/tokens",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "description": "Spiro Design System tokens — colors, spacing, typography, shadows. CSS, JS, JSON, and Tailwind preset.",
   "type": "module",
   "main": "./dist/tokens.cjs",

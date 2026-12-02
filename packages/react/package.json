@@ -1,6 +1,6 @@
 {
   "name": "@aslicopper/react",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "description": "Spiro Design System — accessible, themeable React components.",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -20,7 +20,7 @@
     "README.md"
   ],
   "peerDependencies": {
-    "@aslicopper/tokens": "^0.17.0",
+    "@aslicopper/tokens": "^0.18.0",
     "react": ">=18",
     "react-dom": ">=18"
   },
