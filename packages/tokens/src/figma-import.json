@@ -5734,23 +5734,6 @@
       "textCase": "UPPER"
     },
     {
-      "name": "label-14-regular",
-      "fontFamily": "DM Sans",
-      "fontStyle": "Regular",
-      "fontStyleFallbacks": [],
-      "fontSize": 14.0,
-      "lineHeight": {
-        "unit": "PIXELS",
-        "value": 14.0
-      },
-      "letterSpacing": {
-        "unit": "PERCENT",
-        "value": 0.0
-      },
-      "textCase": "UPPER",
-      "leadingTrim": "CAP_HEIGHT"
-    },
-    {
       "name": "label-12",
       "fontFamily": "DM Sans",
       "fontStyle": "SemiBold",
@@ -5767,23 +5750,6 @@
         "value": 0.0
       },
       "textCase": "UPPER"
-    },
-    {
-      "name": "label-12-regular",
-      "fontFamily": "DM Sans",
-      "fontStyle": "Regular",
-      "fontStyleFallbacks": [],
-      "fontSize": 12.0,
-      "lineHeight": {
-        "unit": "PIXELS",
-        "value": 12.0
-      },
-      "letterSpacing": {
-        "unit": "PERCENT",
-        "value": 0.0
-      },
-      "textCase": "UPPER",
-      "leadingTrim": "CAP_HEIGHT"
     },
     {
       "name": "button-20",
@@ -5873,6 +5839,23 @@
       "description": "Single-line text beside an icon or inside a pill. Trimmed to cap height and baseline so the letters centre optically."
     },
     {
+      "name": "vertical-trim-12-regular",
+      "fontFamily": "DM Sans",
+      "fontStyle": "Regular",
+      "fontStyleFallbacks": [],
+      "fontSize": 12.0,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 12.0
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": -2.0
+      },
+      "leadingTrim": "CAP_HEIGHT",
+      "description": "Single-line text beside an icon or inside a pill (Regular weight). Trimmed to cap height and baseline so the letters centre optically."
+    },
+    {
       "name": "vertical-trim-14",
       "fontFamily": "DM Sans",
       "fontStyle": "SemiBold",
@@ -5890,6 +5873,23 @@
       },
       "leadingTrim": "CAP_HEIGHT",
       "description": "Single-line text beside an icon or inside a pill. Trimmed to cap height and baseline so the letters centre optically."
+    },
+    {
+      "name": "vertical-trim-14-regular",
+      "fontFamily": "DM Sans",
+      "fontStyle": "Regular",
+      "fontStyleFallbacks": [],
+      "fontSize": 14.0,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 14.0
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": -2.0
+      },
+      "leadingTrim": "CAP_HEIGHT",
+      "description": "Single-line text beside an icon or inside a pill (Regular weight). Trimmed to cap height and baseline so the letters centre optically."
     },
     {
       "name": "vertical-trim-16",

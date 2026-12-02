@@ -69,7 +69,7 @@ export const App = () => <Button variant="primary">Swap battery</Button>;
 ## Releasing
 
 ```
-git tag v0.18.0 && git push --tags
+git tag v0.18.1 && git push --tags
 ```
 
 The `Publish` GitHub Action builds every package, pushes to GitHub Packages, and creates a GitHub Release with generated notes.
