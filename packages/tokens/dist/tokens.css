@@ -380,12 +380,6 @@
   --spiro-rose-950: #4C0519;
   --spiro-rose-975: #26020D;
 
-  /* ---------- Deprecated aliases (removed in 0.18.0) ---------- */
-  --spiro-fg-muted-blend: var(--spiro-fg-default-60);
-  --spiro-fg-subtle-blend: var(--spiro-fg-default-40);
-  --spiro-bg-blend: var(--spiro-bg-inverse-6);
-  --spiro-border-blend: var(--spiro-border-blend-20);
-
   /* ---------- Spacing ---------- */
   --spiro-space-0: 0px;
   --spiro-space-1: 4px;

@@ -1,13 +1,13 @@
 {
   "name": "spiro-design-system",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "private": true,
   "description": "Spiro Design System monorepo — tokens and React components.",
   "workspaces": [
     "packages/*"
   ],
   "scripts": {
-    "build": "npm run build --workspaces --if-present",
+    "build": "npm run build -w @aslicopper/tokens && npm run build -w @aslicopper/react && npm run build -w @aslicopper/preview",
     "build:tokens": "npm run build -w @aslicopper/tokens",
     "build:react": "npm run build -w @aslicopper/react",
     "release": "npm run build && npm publish --workspaces --if-present"

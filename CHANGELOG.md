@@ -2,7 +2,22 @@
 
 All notable changes are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/) and the project follows [SemVer](https://semver.org/).
 
-## Unreleased
+## 0.18.0 — 2026-12-02
+
+### Breaking — deprecated CSS aliases removed
+The four CSS names that 0.17.0 kept as aliases are gone, as announced. Switch to the new names before upgrading:
+
+| Removed | Use instead |
+| --- | --- |
+| `--spiro-fg-muted-blend` | `--spiro-fg-default-60` |
+| `--spiro-fg-subtle-blend` | `--spiro-fg-default-40` |
+| `--spiro-bg-blend` | `--spiro-bg-inverse-6` |
+| `--spiro-border-blend` | `--spiro-border-blend-20` |
+
+### Changed
+- Version 0.17.0 → 0.18.0 for all packages. `@aslicopper/react` now depends on `@aslicopper/tokens@^0.18.0`.
+- `figma-import.json` `version` field set to `0.18` (it had been left at `0.16`).
+- Root `npm run build` now builds `tokens` first, then `react`, then `preview`. Before, workspaces built alphabetically, so the preview copied in the previous `tokens.css`.
 
 ### Added
 - `bg/contrast-80`, `bg/contrast-60` and `bg/contrast-40`: `bg/contrast` at 80%, 60% and 40%. That's white in Light mode (`#FFFFFFCC` / `99` / `66`) and black in Dark mode (`#000000CC` / `99` / `66`). Use them for frosted or translucent surfaces (sheets, glass chips, scrims) over imagery or colour. Scopes match `bg/contrast` (frame fill, shape fill, stroke).
