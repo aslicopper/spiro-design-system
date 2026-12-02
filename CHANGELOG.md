@@ -2,6 +2,36 @@
 
 All notable changes are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/) and the project follows [SemVer](https://semver.org/).
 
+## Unreleased
+
+### Added
+- `bg/contrast-80`, `bg/contrast-60` and `bg/contrast-40`: `bg/contrast` at 80%, 60% and 40%. That's white in Light mode (`#FFFFFFCC` / `99` / `66`) and black in Dark mode (`#000000CC` / `99` / `66`). Use them for frosted or translucent surfaces (sheets, glass chips, scrims) over imagery or colour. Scopes match `bg/contrast` (frame fill, shape fill, stroke).
+  - CSS `--spiro-bg-contrast-80/60/40`, JS `colorBgContrast80/60/40`, Tailwind `bg-bg-contrast-80`.
+  - Also in the Figma library, in the Color collection.
+- Border tokens for each semantic colour, for outlining tinted surfaces such as alerts, banners and selected cards. Light mode uses the 200 step of each ramp and Dark mode the 800 step (700 for blue). Scopes match `border/*` (stroke only).
+
+  | Token | Light | Dark |
+  | --- | --- | --- |
+  | `accent/border` | `color/blue/200` `#B7BEFE` | `color/blue/700` `#181EB8` |
+  | `danger/border` | `color/red/200` `#FECACA` | `color/red/800` `#991B1B` |
+  | `warning/border` | `color/amber/200` `#FDE68A` | `color/amber/800` `#92400E` |
+  | `success/border` | `color/emerald/200` `#A7F3D0` | `color/emerald/800` `#065F46` |
+  | `info/border` | `color/sky/200` `#BAE6FD` | `color/sky/800` `#075985` |
+
+  CSS `--spiro-accent-border` and so on, JS `colorAccentBorder`, Tailwind `border-accent-border`.
+- Effect style `shadow/md-blur`: the two `shadow/md` drop shadows plus a 12px background blur. It's a Figma effect style only, because CSS can't fold a backdrop blur into `box-shadow`. In code, use `box-shadow: var(--spiro-shadow-md); backdrop-filter: blur(12px);`.
+- Text styles `label-12-regular` and `label-14-regular`: DM Sans Regular 12 and 14, with line height equal to font size, trimmed to cap height and baseline. They follow the other label styles: uppercase with 0% letter spacing.
+- `place/*`: map and place colours, one family per place type. Each type has `default` (solid pin or marker) and `bg` (light tint for chips, list rows and sheet headers). There's no icon token. Use `fg/onAccent` (white) on the solid pin, except dealership, which uses `fg/onInverse` because that pin flips to cream in Dark mode. For the colour ramps, `default` follows the accent pattern (500 in Light, 400 in Dark) and `bg` follows the soft decorative tints (50 in Light, 950 in Dark). Charging is one step darker (600 / 500) so white icons stand out enough. Dealership uses the brand neutrals instead.
+
+  | Place | `default` Light / Dark | `bg` Light / Dark |
+  | --- | --- | --- |
+  | `place/service` (service centre) | orange `#F97316` / `#FB923C` | `#FFF7ED` / `#431407` |
+  | `place/charging` (charging point) | emerald `#059669` / `#10B981` | `#ECFDF5` / `#022C22` |
+  | `place/dealership` | navy `#0F0E25` / cream `#FBFAF7` | cream `#EEEBE1` / navy `#1A1833` |
+  | `place/swap` (swap station) | Spiro Blue `#3038FC` / `#5F6EFD` | `#EEF0FF` / `#080B3D` |
+
+  CSS `--spiro-place-service-default`, JS `colorPlaceServiceDefault`, Tailwind `bg-place-service-default`.
+
 ## 0.17.0 — 2026-12-01
 
 This release also brings `figma-import.json` back in line with the Figma library file ("Design System – Consumer Side"). Variables and text styles now match Figma exactly.

@@ -379,6 +379,45 @@
           }
         },
         {
+          "name": "bg/contrast-80",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "Light": "#FFFFFFCC",
+            "Dark": "#000000CC"
+          }
+        },
+        {
+          "name": "bg/contrast-60",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "Light": "#FFFFFF99",
+            "Dark": "#00000099"
+          }
+        },
+        {
+          "name": "bg/contrast-40",
+          "type": "COLOR",
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL",
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "Light": "#FFFFFF66",
+            "Dark": "#00000066"
+          }
+        },
+        {
           "name": "bg/black",
           "type": "COLOR",
           "scopes": [
@@ -567,6 +606,17 @@
           }
         },
         {
+          "name": "accent/border",
+          "type": "COLOR",
+          "scopes": [
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "Light": "#B7BEFE",
+            "Dark": "#181EB8"
+          }
+        },
+        {
           "name": "danger/bg",
           "type": "COLOR",
           "scopes": [
@@ -612,6 +662,17 @@
           "valuesByMode": {
             "Light": "#B91C1C",
             "Dark": "#FCA5A5"
+          }
+        },
+        {
+          "name": "danger/border",
+          "type": "COLOR",
+          "scopes": [
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "Light": "#FECACA",
+            "Dark": "#991B1B"
           }
         },
         {
@@ -663,6 +724,17 @@
           }
         },
         {
+          "name": "success/border",
+          "type": "COLOR",
+          "scopes": [
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "Light": "#A7F3D0",
+            "Dark": "#065F46"
+          }
+        },
+        {
           "name": "warning/bg",
           "type": "COLOR",
           "scopes": [
@@ -711,6 +783,17 @@
           }
         },
         {
+          "name": "warning/border",
+          "type": "COLOR",
+          "scopes": [
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "Light": "#FDE68A",
+            "Dark": "#92400E"
+          }
+        },
+        {
           "name": "info/bg",
           "type": "COLOR",
           "scopes": [
@@ -756,6 +839,113 @@
           "valuesByMode": {
             "Light": "#0284C7",
             "Dark": "#7DD3FC"
+          }
+        },
+        {
+          "name": "info/border",
+          "type": "COLOR",
+          "scopes": [
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "Light": "#BAE6FD",
+            "Dark": "#075985"
+          }
+        },
+        {
+          "name": "place/service/default",
+          "type": "COLOR",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "Light": "#F97316",
+            "Dark": "#FB923C"
+          }
+        },
+        {
+          "name": "place/service/bg",
+          "type": "COLOR",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "Light": "#FFF7ED",
+            "Dark": "#431407"
+          }
+        },
+        {
+          "name": "place/charging/default",
+          "type": "COLOR",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "Light": "#059669",
+            "Dark": "#10B981"
+          }
+        },
+        {
+          "name": "place/charging/bg",
+          "type": "COLOR",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "Light": "#ECFDF5",
+            "Dark": "#022C22"
+          }
+        },
+        {
+          "name": "place/dealership/default",
+          "type": "COLOR",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "Light": "#0F0E25",
+            "Dark": "#FBFAF7"
+          }
+        },
+        {
+          "name": "place/dealership/bg",
+          "type": "COLOR",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "Light": "#EEEBE1",
+            "Dark": "#1A1833"
+          }
+        },
+        {
+          "name": "place/swap/default",
+          "type": "COLOR",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "Light": "#3038FC",
+            "Dark": "#5F6EFD"
+          }
+        },
+        {
+          "name": "place/swap/bg",
+          "type": "COLOR",
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR"
+          ],
+          "valuesByMode": {
+            "Light": "#EEF0FF",
+            "Dark": "#080B3D"
           }
         },
         {
@@ -5544,6 +5734,23 @@
       "textCase": "UPPER"
     },
     {
+      "name": "label-14-regular",
+      "fontFamily": "DM Sans",
+      "fontStyle": "Regular",
+      "fontStyleFallbacks": [],
+      "fontSize": 14.0,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 14.0
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 0.0
+      },
+      "textCase": "UPPER",
+      "leadingTrim": "CAP_HEIGHT"
+    },
+    {
       "name": "label-12",
       "fontFamily": "DM Sans",
       "fontStyle": "SemiBold",
@@ -5560,6 +5767,23 @@
         "value": 0.0
       },
       "textCase": "UPPER"
+    },
+    {
+      "name": "label-12-regular",
+      "fontFamily": "DM Sans",
+      "fontStyle": "Regular",
+      "fontStyleFallbacks": [],
+      "fontSize": 12.0,
+      "lineHeight": {
+        "unit": "PIXELS",
+        "value": 12.0
+      },
+      "letterSpacing": {
+        "unit": "PERCENT",
+        "value": 0.0
+      },
+      "textCase": "UPPER",
+      "leadingTrim": "CAP_HEIGHT"
     },
     {
       "name": "button-20",
@@ -5851,6 +6075,50 @@
           "spread": -2.0,
           "visible": true,
           "blendMode": "NORMAL"
+        }
+      ]
+    },
+    {
+      "name": "shadow/md-blur",
+      "effects": [
+        {
+          "type": "DROP_SHADOW",
+          "color": {
+            "r": 0.058823529411764705,
+            "g": 0.054901960784313725,
+            "b": 0.1450980392156863,
+            "a": 0.1
+          },
+          "offset": {
+            "x": 0.0,
+            "y": 4.0
+          },
+          "radius": 6.0,
+          "spread": -1.0,
+          "visible": true,
+          "blendMode": "NORMAL"
+        },
+        {
+          "type": "DROP_SHADOW",
+          "color": {
+            "r": 0.058823529411764705,
+            "g": 0.054901960784313725,
+            "b": 0.1450980392156863,
+            "a": 0.08
+          },
+          "offset": {
+            "x": 0.0,
+            "y": 2.0
+          },
+          "radius": 4.0,
+          "spread": -2.0,
+          "visible": true,
+          "blendMode": "NORMAL"
+        },
+        {
+          "type": "BACKGROUND_BLUR",
+          "radius": 12.0,
+          "visible": true
         }
       ]
     },
