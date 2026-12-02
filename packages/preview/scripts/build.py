@@ -202,7 +202,9 @@ TYPE_ROLES = [
     # Label — DM Sans SemiBold, 0% letter-spacing, ALL CAPS
     ("Label",    "label-18",   "BUTTON LABEL",            "DM Sans",       "SemiBold 600", "18", "1.10", "0%"),
     ("Label",    "label-14",   "UPPERCASE LABEL",         "DM Sans",       "SemiBold 600", "14", "1.10", "0%"),
+    ("Label",    "label-14-regular", "UPPERCASE LABEL",   "DM Sans",       "Regular 400",  "14", "1.0 · cap trim", "0%"),
     ("Label",    "label-12",   "LABEL",                   "DM Sans",       "SemiBold 600", "12", "1.10", "0%"),
+    ("Label",    "label-12-regular", "LABEL",             "DM Sans",       "Regular 400",  "12", "1.0 · cap trim", "0%"),
 
     # Button — DM Sans SemiBold
     ("Button",   "button-20",  "Click me",                "DM Sans",       "SemiBold 600", "20", "1.0", "-2%"),
@@ -418,6 +420,9 @@ SEMANTIC_TOKENS = [
     ("Surface",    "bg.inverse",       "--spiro-bg-inverse",       "bg.navy.950",     "bg.cream.25",    "Inverse surface, navy-anchored. Theme-flips."),
     ("Surface",    "bg.inverse-6",     "--spiro-bg-inverse-6",     "navy 6%",         "cream 6%",       "bg.inverse at 6%. Translucent overlay layer for tinting. Was bg.blend."),
     ("Surface",    "bg.contrast",      "--spiro-bg-contrast",      "#FFFFFF",          "#000000",        "Theme-flipping pure (white ↔ black)."),
+    ("Surface",    "bg.contrast-80",   "--spiro-bg-contrast-80",   "white 80%",        "black 80%",      "bg.contrast at 80%. Frosted card or sheet over imagery or colour."),
+    ("Surface",    "bg.contrast-60",   "--spiro-bg-contrast-60",   "white 60%",        "black 60%",      "bg.contrast at 60%. Translucent panel; content behind stays visible."),
+    ("Surface",    "bg.contrast-40",   "--spiro-bg-contrast-40",   "white 40%",        "black 40%",      "bg.contrast at 40%. Light scrim, glass chip or hover tint."),
     ("Surface",    "bg.black / bg.white", "--spiro-bg-black",      "static",           "static",         "Static pure colours; never flip."),
 
     ("Text",       "fg.default",       "--spiro-fg-default",       "color.zinc.900", "color.zinc.50",  "Default body text."),
@@ -446,12 +451,26 @@ SEMANTIC_TOKENS = [
     ("Accent",     "accent.selected",  "--spiro-accent-selected",  "color.blue.500",   "color.blue.400", "Selected tab/segment background."),
     ("Accent",     "accent.deselected","--spiro-accent-deselected","color.blue.50",    "blue.700 40%",   "Unselected tab/segment background."),
     ("Accent",     "accent.subtle",    "--spiro-accent-subtle",    "color.blue.50",    "color.blue.800", "Subtle accent surface."),
+    ("Accent",     "accent.border",    "--spiro-accent-border",    "color.blue.200",   "color.blue.700", "Outline for accent-tinted surfaces and selected cards."),
 
     ("Status",     "danger.default",   "--spiro-danger-default",   "color.red.500",    "color.red.400",  "Destructive actions, errors."),
     ("Status",     "danger.hover",     "--spiro-danger-hover",     "color.red.600",    "color.red.300",  "Hover state."),
     ("Status",     "success.default",  "--spiro-success-default",  "color.emerald.500","color.emerald.400","Positive confirmation."),
     ("Status",     "warning.default",  "--spiro-warning-default",  "color.amber.500",  "color.amber.400","Warnings."),
     ("Status",     "info.default",     "--spiro-info-default",     "color.sky.500",    "color.sky.400",  "Informational."),
+    ("Status",     "danger.border",    "--spiro-danger-border",    "color.red.200",    "color.red.800",  "Outline for danger surfaces (alerts, error fields)."),
+    ("Status",     "warning.border",   "--spiro-warning-border",   "color.amber.200",  "color.amber.800","Outline for warning surfaces."),
+    ("Status",     "success.border",   "--spiro-success-border",   "color.emerald.200","color.emerald.800","Outline for success surfaces."),
+    ("Status",     "info.border",      "--spiro-info-border",      "color.sky.200",    "color.sky.800",  "Outline for info surfaces."),
+
+    ("Place",      "place.service.default", "--spiro-place-service-default", "color.orange.500", "color.orange.400", "Service centre pin / marker."),
+    ("Place",      "place.service.bg", "--spiro-place-service-bg", "color.orange.50", "color.orange.950", "Service centre tint (chip, list row, sheet header)."),
+    ("Place",      "place.charging.default", "--spiro-place-charging-default", "color.emerald.600", "color.emerald.500", "Charging point pin / marker. One step darker than the other pins so white icons reach 3:1."),
+    ("Place",      "place.charging.bg", "--spiro-place-charging-bg", "color.emerald.50", "color.emerald.950", "Charging point tint."),
+    ("Place",      "place.dealership.default", "--spiro-place-dealership-default", "bg.navy.950", "bg.cream.25", "Dealership pin — brand navy; flips to cream in Dark. Icon: fg.onInverse."),
+    ("Place",      "place.dealership.bg", "--spiro-place-dealership-bg", "bg.cream.100", "bg.navy.900", "Dealership tint."),
+    ("Place",      "place.swap.default", "--spiro-place-swap-default", "color.blue.500", "color.blue.400", "Swap station pin — Spiro Blue."),
+    ("Place",      "place.swap.bg", "--spiro-place-swap-bg", "color.blue.50", "color.blue.950", "Swap station tint."),
 
     ("Decorative", "decorative-fg/* (×13)", "--spiro-decorative-fg-...", "soft / bold / dark", "soft / bold / dark", "Chromatic accents (orange, amber, …, blue, red) for icons / illustrations."),
     ("Decorative", "decorative-bg/* (×19)", "--spiro-decorative-bg-...", "soft / bold / dark", "soft / bold / dark", "Tinted decorative surfaces. 13 chromatic + 4 pastel + cream + navy."),
@@ -1506,7 +1525,9 @@ p  { margin: 0 0 12px 0; color: var(--spiro-fg-default); }
 /* Label — DM Sans SemiBold, 0% tracking, ALL CAPS */
 .t-sample--label-18   { font-family: var(--spiro-font-sans); font-weight: 600; font-size: 18px; line-height: 1.10; letter-spacing: 0; text-transform: uppercase; }
 .t-sample--label-14   { font-family: var(--spiro-font-sans); font-weight: 600; font-size: 14px; line-height: 1.10; letter-spacing: 0; text-transform: uppercase; }
+.t-sample--label-14-regular { font-family: var(--spiro-font-sans); font-weight: 400; font-size: 14px; line-height: 1.0; letter-spacing: 0; text-transform: uppercase; text-box: trim-both cap alphabetic; }
 .t-sample--label-12   { font-family: var(--spiro-font-sans); font-weight: 600; font-size: 12px; line-height: 1.10; letter-spacing: 0; text-transform: uppercase; }
+.t-sample--label-12-regular { font-family: var(--spiro-font-sans); font-weight: 400; font-size: 12px; line-height: 1.0; letter-spacing: 0; text-transform: uppercase; text-box: trim-both cap alphabetic; }
 /* Button — DM Sans SemiBold */
 .t-sample--button-20  { font-family: var(--spiro-font-sans); font-weight: 600; font-size: 20px; line-height: 1.0; }
 .t-sample--button-18  { font-family: var(--spiro-font-sans); font-weight: 600; font-size: 18px; line-height: 1.0; }
