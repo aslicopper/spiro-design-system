@@ -2,6 +2,30 @@
 
 All notable changes are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/) and the project follows [SemVer](https://semver.org/).
 
+## Unreleased
+
+### Breaking — Button simplified to match how it's used
+A scan of every Button instance in Consumer App 2.0 and Credtrack (2,774 in total) found no `lg` buttons, no `light` buttons in Consumer App, and only 4 buttons with an icon. The Figma component set went from 108 variants to 30 (20 after the cleanup, plus 10 for the new xs size), and the React Button now matches it.
+
+| | Before | After |
+| --- | --- | --- |
+| Variants | primary, secondary, ghost, destructive, dark, **light** | primary, secondary, ghost, destructive, dark |
+| Sizes | sm, md, **lg** | **xs** (new), sm, md |
+| Icons (Figma) | `Icon` variant: none / prefix / suffix | `Leading icon` and `Trailing icon` toggles, each with an icon swap (default `Icon / Placeholder`) |
+| Figma components | 108 | 30 |
+
+- **React:** `variant="light"` and `size="lg"` are removed from the types and CSS. Use `secondary` (or `dark` inside a Dark-mode section) instead of `light`, and `md` instead of `lg`.
+- **React sizes now match Figma:** sm is 40px tall with a 14px label and md is 50px with an 18px label, up from 32px and 40px. Horizontal padding is 20px and 32px, and the gap is 8px and 12px.
+- **New `xs` size (32px):** for compact inline actions, such as the "Pay" / "Swap now" button on the Home attention card in Consumer App 2.0, which was a local component (`Home/Attention action`). xs uses `vertical-trim-12`, 12px horizontal padding, a 4px gap and 14px icons. `variant="dark" size="xs"` matches the attention-card button exactly (45×32 for "Pay").
+- **Labels use the vertical-trim styles:** xs uses `vertical-trim-12`, sm uses `vertical-trim-14` and md uses `vertical-trim-18`, so the label box is trimmed to cap height and baseline and sits optically centred next to icons. In Figma the vertical padding is 0 and the height is fixed at 32 / 40 / 50. In CSS the label gets `text-box: trim-both cap alphabetic`. sm buttons are about 13px narrower than before because the label went from 16px to 14px; md widths are unchanged.
+- **`dark` uses theme tokens:** the fill is `bg/inverse` and the label is `fg/onInverse`, in Figma and CSS. In Light mode it looks the same as before (`#0F0E25` with a `#FBFAF7` label). In Dark mode it now flips to a cream fill.
+
+### Fixed
+- Figma `display-72` letter spacing is now −2%, matching the repo and the other display styles. It was bound to the `letterSpacing/tighter` variable, which Figma always reads as pixels, so it came out as −2px.
+- Button labels had no font size: the CSS used `--spiro-font-size-sm/base/lg`, which don't exist. They now use `--spiro-font-size-14/18`.
+- Button letter spacing used a variable that doesn't exist (`--spiro-letter-tight`). It now uses `--spiro-letter-spacing-tighter` (−2%).
+- Button label weight is now SemiBold (600) to match the text styles. It was Medium (500).
+
 ## 0.18.1 — 2026-12-02
 
 ### Fixed

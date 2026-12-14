@@ -86,14 +86,14 @@ There's no import plugin; it was removed in 0.17.0. Keep the two in step directl
 
 - **Figma → repo:** read variables and text styles through the Figma MCP and update `figma-import.json`.
 - **Repo → Figma:** write variables and styles through the Figma MCP, or add them by hand.
-- **Font limit:** Clash Grotesk isn't uploaded to the Figma organisation, so automated tools can't create or edit display styles. Add those by hand until it's uploaded. DM Sans and Kalam work.
+- **Fonts:** Clash Grotesk, DM Sans and Kalam are all available to the Figma organisation, so the Figma MCP can create and edit every text style, display styles included.
 
 Status as of 2026-12-02:
 
 | Area | State |
 | --- | --- |
 | Variables (colour, spacing, radius, stroke, opacity: 408) | Identical in Figma and repo |
-| Text styles (41) | Identical in Figma and repo, except `display-72`'s letter spacing, which is −2px in Figma and −2% in the repo. Figma needs fixing. |
+| Text styles (41) | Identical in Figma and repo. |
 | Effect styles (10), gradient paint styles (45) | Same names |
 | Typography variables (`fontSize/*`, `fontFamily/*` …) | In `tokens-studio.json`, not `figma-import.json` |
 | Components | 14 in both, plus 3 that exist only in Figma (below) |

@@ -615,14 +615,14 @@ def gradients_section():
 def component_gallery():
     sections = []
 
-    # Buttons (5 variants × 3 sizes = 15 quick examples)
+    # Buttons (5 variants × 2 sizes = 10 quick examples)
     btn_rows = []
-    for v, label in [('primary','Book ride'), ('secondary','Learn more'), ('ghost','View'), ('destructive','Cancel'), ('dark','Read'), ('light','Watch')]:
+    for v, label in [('primary','Book ride'), ('secondary','Learn more'), ('ghost','View'), ('destructive','Cancel'), ('dark','Read')]:
         cells = "".join(
             f'<button class="spiro-btn spiro-btn--{v} spiro-btn--{s}">{label}</button>'
-            for s in ('sm','md','lg')
+            for s in ('sm','md')
         )
-        bg = "var(--spiro-bg-cream-25)" if v == 'dark' else ("var(--spiro-bg-navy-950)" if v == 'light' else "transparent")
+        bg = "var(--spiro-bg-cream-25)" if v == 'dark' else "transparent"
         btn_rows.append(f'<div class="cg-row" style="background:{bg};">{cells}</div>')
     sections.append(f'<h3 class="cg-h">Button</h3><div class="cg-stack">{"".join(btn_rows)}</div>')
 
@@ -1058,8 +1058,7 @@ BTN_VARIANTS = [
     ("secondary",   "Secondary",   "Neutral bordered",               "standard"),
     ("ghost",       "Ghost",       "Transparent / inline",           "standard"),
     ("destructive", "Destructive", "Irreversible actions",           "standard"),
-    ("dark",        "Dark",        "Navy-filled — for cream / tinted sections", "cream"),
-    ("light",       "Light",       "Cream-filled — for navy / hero sections",  "dark"),
+    ("dark",        "Dark",        "Inverse fill — for cream / tinted sections", "cream"),
 ]
 
 def button_rows():
@@ -1075,7 +1074,6 @@ def button_rows():
             f'<div class="btn-row__cells">'
             f'<button class="spiro-btn spiro-btn--{variant} spiro-btn--sm">{label}</button>'
             f'<button class="spiro-btn spiro-btn--{variant} spiro-btn--md">{label}</button>'
-            f'<button class="spiro-btn spiro-btn--{variant} spiro-btn--lg">{label}</button>'
             f'</div>'
             f'<div class="btn-row__states">'
             f'<button class="spiro-btn spiro-btn--{variant} spiro-btn--md" disabled>Disabled</button>'
@@ -2281,7 +2279,7 @@ PAGE = r"""<!doctype html>
         <span class="hero__pill"><span class="hero__pill-num">15</span><span class="hero__pill-label">Colour families</span></span>
         <span class="hero__pill"><span class="hero__pill-num">13</span><span class="hero__pill-label">Steps per family</span></span>
         <span class="hero__pill"><span class="hero__pill-num">39</span><span class="hero__pill-label">Type roles</span></span>
-        <span class="hero__pill"><span class="hero__pill-num">6</span><span class="hero__pill-label">Button variants</span></span>
+        <span class="hero__pill"><span class="hero__pill-num">5</span><span class="hero__pill-label">Button variants</span></span>
         <span class="hero__pill"><span class="hero__pill-num">13</span><span class="hero__pill-label">Line icons</span></span>
         <span class="hero__pill"><span class="hero__pill-num">6</span><span class="hero__pill-label">Patterns</span></span>
       </div>

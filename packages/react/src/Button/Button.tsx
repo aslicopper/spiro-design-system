@@ -6,10 +6,12 @@
  * tokens.css and Button.css alongside this component, or inline the
  * Button styles into your global stylesheet.
  *
- * v0.4 changes
+ * v0.18 — matches the Figma "Button" component set
  *   • Pill-shaped across the board (border-radius: 9999px).
- *   • Six variants: primary, secondary, ghost, destructive, dark, light.
- *   • Three sizes: sm (32) / md (40) / lg (48) with 14 / 16 / 20 labels.
+ *   • Five variants: primary, secondary, ghost, destructive, dark.
+ *   • Three sizes: xs (32px, 12px label) / sm (40px, 14px label) / md (50px, 18px label).
+ *   • Icons via `leadingIcon` / `trailingIcon` (Figma: Leading icon /
+ *     Trailing icon toggles + icon swap).
  *   • Success is a TRANSIENT state, not a variant — drive it with the
  *     `success` boolean (component flashes emerald + ✓ then reverts).
  *   • Volt still does not appear as a button colour.
@@ -19,10 +21,9 @@
  *   secondary    — Neutral bordered (pairs with primary)
  *   ghost        — Transparent (dense UI, toolbars, inline actions)
  *   destructive  — Danger (irreversible actions)
- *   dark         — Navy-filled (use on cream / periwinkle / peach sections
- *                  where Brand Blue would clash — e.g. editorial hero)
- *   light        — Cream-filled (use on navy / dark hero sections where
- *                  Brand Blue would clash with its background)
+ *   dark         — Inverse fill: navy in Light mode, cream in Dark mode
+ *                  (use on cream / tinted sections where Brand Blue would
+ *                  clash — e.g. editorial hero)
  *
  * States
  *   hover / active / focus-visible / disabled / loading / success
@@ -37,10 +38,9 @@ export type ButtonVariant =
   | 'secondary'
   | 'ghost'
   | 'destructive'
-  | 'dark'
-  | 'light';
+  | 'dark';
 
-export type ButtonSize = 'sm' | 'md' | 'lg';
+export type ButtonSize = 'xs' | 'sm' | 'md';
 
 export interface ButtonProps
   extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'disabled'> {
@@ -90,7 +90,6 @@ const CheckIcon: React.FC = () => (
  *   <Button variant="secondary" leadingIcon={<PlusIcon />}>New project</Button>
  *   <Button variant="destructive" loading>Deleting…</Button>
  *   <Button variant="dark">Read the story</Button>
- *   <Button variant="light">Learn more</Button>
  *
  *   // transient success flash (auto-reverts after 1.4s)
  *   const [ok, setOk] = useState(false);
