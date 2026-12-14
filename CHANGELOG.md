@@ -2,7 +2,7 @@
 
 All notable changes are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/) and the project follows [SemVer](https://semver.org/).
 
-## Unreleased
+## 0.19.0 — 2026-12-14
 
 ### Breaking — Button simplified to match how it's used
 A scan of every Button instance in Consumer App 2.0 and Credtrack (2,774 in total) found no `lg` buttons, no `light` buttons in Consumer App, and only 4 buttons with an icon. The Figma component set went from 108 variants to 30 (20 after the cleanup, plus 10 for the new xs size), and the React Button now matches it.
@@ -25,6 +25,8 @@ A scan of every Button instance in Consumer App 2.0 and Credtrack (2,774 in tota
 - Button labels had no font size: the CSS used `--spiro-font-size-sm/base/lg`, which don't exist. They now use `--spiro-font-size-14/18`.
 - Button letter spacing used a variable that doesn't exist (`--spiro-letter-tight`). It now uses `--spiro-letter-spacing-tighter` (−2%).
 - Button label weight is now SemiBold (600) to match the text styles. It was Medium (500).
+### Changed
+- Version 0.18.1 → 0.19.0 for all packages. `@aslicopper/react` now depends on `@aslicopper/tokens@^0.19.0`. The tokens themselves are unchanged in this release.
 
 ## 0.18.1 — 2026-12-02
 
