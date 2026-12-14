@@ -1,6 +1,6 @@
 {
   "name": "spiro-design-system",
-  "version": "0.18.1",
+  "version": "0.19.0",
   "private": true,
   "description": "Spiro Design System monorepo — tokens and React components.",
   "workspaces": [
