@@ -69,7 +69,7 @@ export const App = () => <Button variant="primary">Swap battery</Button>;
 ## Releasing
 
 ```
-git tag v0.17.0 && git push --tags
+git tag v0.18.1 && git push --tags
 ```
 
 The `Publish` GitHub Action builds every package, pushes to GitHub Packages, and creates a GitHub Release with generated notes.
@@ -88,13 +88,13 @@ There's no import plugin; it was removed in 0.17.0. Keep the two in step directl
 - **Repo → Figma:** write variables and styles through the Figma MCP, or add them by hand.
 - **Fonts:** Clash Grotesk, DM Sans and Kalam are all available to the Figma organisation, so the Figma MCP can create and edit every text style, display styles included.
 
-Status as of 2026-12-01:
+Status as of 2026-12-02:
 
 | Area | State |
 | --- | --- |
-| Variables (colour, spacing, radius, stroke, opacity: 392) | Identical in Figma and repo |
-| Text styles (39) | Identical in Figma and repo. |
-| Effect styles (9), gradient paint styles (45) | Same names |
+| Variables (colour, spacing, radius, stroke, opacity: 408) | Identical in Figma and repo |
+| Text styles (41) | Identical in Figma and repo. |
+| Effect styles (10), gradient paint styles (45) | Same names |
 | Typography variables (`fontSize/*`, `fontFamily/*` …) | In `tokens-studio.json`, not `figma-import.json` |
 | Components | 14 in both, plus 3 that exist only in Figma (below) |
 

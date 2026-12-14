@@ -26,6 +26,56 @@ A scan of every Button instance in Consumer App 2.0 and Credtrack (2,774 in tota
 - Button letter spacing used a variable that doesn't exist (`--spiro-letter-tight`). It now uses `--spiro-letter-spacing-tighter` (−2%).
 - Button label weight is now SemiBold (600) to match the text styles. It was Medium (500).
 
+## 0.18.1 — 2026-12-02
+
+### Fixed
+- The Regular-weight trimmed text styles added in 0.18.0 were made by mistake as uppercase labels (`label-12-regular`, `label-14-regular`). They are now `vertical-trim-12-regular` and `vertical-trim-14-regular`: Regular versions of `vertical-trim-12` and `vertical-trim-14`, in normal case with −2% letter spacing, line height equal to font size, trimmed to cap height and baseline. In Figma the two styles were renamed in place, so anything already using them keeps the link and picks up the change with the next library update. There are still 41 text styles.
+
+## 0.18.0 — 2026-12-02
+
+### Breaking — deprecated CSS aliases removed
+The four CSS names that 0.17.0 kept as aliases are gone, as announced. Switch to the new names before upgrading:
+
+| Removed | Use instead |
+| --- | --- |
+| `--spiro-fg-muted-blend` | `--spiro-fg-default-60` |
+| `--spiro-fg-subtle-blend` | `--spiro-fg-default-40` |
+| `--spiro-bg-blend` | `--spiro-bg-inverse-6` |
+| `--spiro-border-blend` | `--spiro-border-blend-20` |
+
+### Changed
+- Version 0.17.0 → 0.18.0 for all packages. `@aslicopper/react` now depends on `@aslicopper/tokens@^0.18.0`.
+- `figma-import.json` `version` field set to `0.18` (it had been left at `0.16`).
+- Root `npm run build` now builds `tokens` first, then `react`, then `preview`. Before, workspaces built alphabetically, so the preview copied in the previous `tokens.css`.
+
+### Added
+- `bg/contrast-80`, `bg/contrast-60` and `bg/contrast-40`: `bg/contrast` at 80%, 60% and 40%. That's white in Light mode (`#FFFFFFCC` / `99` / `66`) and black in Dark mode (`#000000CC` / `99` / `66`). Use them for frosted or translucent surfaces (sheets, glass chips, scrims) over imagery or colour. Scopes match `bg/contrast` (frame fill, shape fill, stroke).
+  - CSS `--spiro-bg-contrast-80/60/40`, JS `colorBgContrast80/60/40`, Tailwind `bg-bg-contrast-80`.
+  - Also in the Figma library, in the Color collection.
+- Border tokens for each semantic colour, for outlining tinted surfaces such as alerts, banners and selected cards. Light mode uses the 200 step of each ramp and Dark mode the 800 step (700 for blue). Scopes match `border/*` (stroke only).
+
+  | Token | Light | Dark |
+  | --- | --- | --- |
+  | `accent/border` | `color/blue/200` `#B7BEFE` | `color/blue/700` `#181EB8` |
+  | `danger/border` | `color/red/200` `#FECACA` | `color/red/800` `#991B1B` |
+  | `warning/border` | `color/amber/200` `#FDE68A` | `color/amber/800` `#92400E` |
+  | `success/border` | `color/emerald/200` `#A7F3D0` | `color/emerald/800` `#065F46` |
+  | `info/border` | `color/sky/200` `#BAE6FD` | `color/sky/800` `#075985` |
+
+  CSS `--spiro-accent-border` and so on, JS `colorAccentBorder`, Tailwind `border-accent-border`.
+- Effect style `shadow/md-blur`: the two `shadow/md` drop shadows plus a 12px background blur. It's a Figma effect style only, because CSS can't fold a backdrop blur into `box-shadow`. In code, use `box-shadow: var(--spiro-shadow-md); backdrop-filter: blur(12px);`.
+- Text styles `label-12-regular` and `label-14-regular`: DM Sans Regular 12 and 14, with line height equal to font size, trimmed to cap height and baseline. They follow the other label styles: uppercase with 0% letter spacing.
+- `place/*`: map and place colours, one family per place type. Each type has `default` (solid pin or marker) and `bg` (light tint for chips, list rows and sheet headers). There's no icon token. Use `fg/onAccent` (white) on the solid pin, except dealership, which uses `fg/onInverse` because that pin flips to cream in Dark mode. For the colour ramps, `default` follows the accent pattern (500 in Light, 400 in Dark) and `bg` follows the soft decorative tints (50 in Light, 950 in Dark). Charging is one step darker (600 / 500) so white icons stand out enough. Dealership uses the brand neutrals instead.
+
+  | Place | `default` Light / Dark | `bg` Light / Dark |
+  | --- | --- | --- |
+  | `place/service` (service centre) | orange `#F97316` / `#FB923C` | `#FFF7ED` / `#431407` |
+  | `place/charging` (charging point) | emerald `#059669` / `#10B981` | `#ECFDF5` / `#022C22` |
+  | `place/dealership` | navy `#0F0E25` / cream `#FBFAF7` | cream `#EEEBE1` / navy `#1A1833` |
+  | `place/swap` (swap station) | Spiro Blue `#3038FC` / `#5F6EFD` | `#EEF0FF` / `#080B3D` |
+
+  CSS `--spiro-place-service-default`, JS `colorPlaceServiceDefault`, Tailwind `bg-place-service-default`.
+
 ## 0.17.0 — 2026-12-01
 
 This release also brings `figma-import.json` back in line with the Figma library file ("Design System – Consumer Side"). Variables and text styles now match Figma exactly.

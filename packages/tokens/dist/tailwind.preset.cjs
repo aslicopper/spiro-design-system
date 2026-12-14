@@ -30,6 +30,9 @@ module.exports = {
                 "inverse": "var(--spiro-bg-inverse)",
                 "inverse-6": "var(--spiro-bg-inverse-6)",
                 "contrast": "var(--spiro-bg-contrast)",
+                "contrast-80": "var(--spiro-bg-contrast-80)",
+                "contrast-60": "var(--spiro-bg-contrast-60)",
+                "contrast-40": "var(--spiro-bg-contrast-40)",
                 "black": "var(--spiro-bg-black)",
                 "white": "var(--spiro-bg-white)",
                 "cream": {
@@ -59,31 +62,54 @@ module.exports = {
                 "deselected": "var(--spiro-accent-deselected)",
                 "selected-fg": "var(--spiro-accent-selected-fg)",
                 "deselected-fg": "var(--spiro-accent-deselected-fg)",
-                "subtle": "var(--spiro-accent-subtle)"
+                "subtle": "var(--spiro-accent-subtle)",
+                "border": "var(--spiro-accent-border)"
         },
         "danger": {
                 "bg": "var(--spiro-danger-bg)",
                 "default": "var(--spiro-danger-default)",
                 "fg": "var(--spiro-danger-fg)",
-                "hover": "var(--spiro-danger-hover)"
+                "hover": "var(--spiro-danger-hover)",
+                "border": "var(--spiro-danger-border)"
         },
         "success": {
                 "bg": "var(--spiro-success-bg)",
                 "default": "var(--spiro-success-default)",
                 "fg": "var(--spiro-success-fg)",
-                "hover": "var(--spiro-success-hover)"
+                "hover": "var(--spiro-success-hover)",
+                "border": "var(--spiro-success-border)"
         },
         "warning": {
                 "bg": "var(--spiro-warning-bg)",
                 "default": "var(--spiro-warning-default)",
                 "fg": "var(--spiro-warning-fg)",
-                "hover": "var(--spiro-warning-hover)"
+                "hover": "var(--spiro-warning-hover)",
+                "border": "var(--spiro-warning-border)"
         },
         "info": {
                 "bg": "var(--spiro-info-bg)",
                 "default": "var(--spiro-info-default)",
                 "fg": "var(--spiro-info-fg)",
-                "hover": "var(--spiro-info-hover)"
+                "hover": "var(--spiro-info-hover)",
+                "border": "var(--spiro-info-border)"
+        },
+        "place": {
+                "service": {
+                        "default": "var(--spiro-place-service-default)",
+                        "bg": "var(--spiro-place-service-bg)"
+                },
+                "charging": {
+                        "default": "var(--spiro-place-charging-default)",
+                        "bg": "var(--spiro-place-charging-bg)"
+                },
+                "dealership": {
+                        "default": "var(--spiro-place-dealership-default)",
+                        "bg": "var(--spiro-place-dealership-bg)"
+                },
+                "swap": {
+                        "default": "var(--spiro-place-swap-default)",
+                        "bg": "var(--spiro-place-swap-bg)"
+                }
         },
         "decorative-fg": {
                 "blue-soft": "var(--spiro-decorative-fg-blue-soft)",
