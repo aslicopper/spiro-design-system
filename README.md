@@ -104,7 +104,7 @@ Components in Figma that aren't in the repo yet:
 | --- | --- | --- |
 | Top Nav | Default, Zero balance, Variant3 | 375×72. Avatar, Spiro wordmark and wallet pill |
 | Wallet Chip | Alert = No / Yes | White pill with wallet icon and "KES" amount. Alert adds a `danger/default` dot |
-| Toast (compact) | Generic, Info, Success, Alert, Error | Dark pill with a tone icon. Separate from the 360px Toast with a close button |
+| Toast (pill and attached) | Style = pill / attached; Tone = neutral, info (pill only), success, warning, danger | `Message` sets the text. Pill is a floating dark pill with a tone icon. Attached is the status strip under the Consumer App hero card. Separate from the 360px banner Toast with a close button, which is due to be removed |
 
 ## Repository layout
 

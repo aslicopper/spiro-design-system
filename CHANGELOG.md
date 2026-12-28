@@ -2,6 +2,15 @@
 
 All notable changes are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/) and the project follows [SemVer](https://semver.org/).
 
+## Unreleased
+
+### Added
+- **Figma Toast: `attached` style.** The pill Toast now has two styles: `pill` (as before) and `attached`, the status strip under the Consumer App hero card, rebuilt from the app's local `Hero/Toast` on library tokens. Attached has four tones (neutral, success, warning, danger); there's no attached info, because the app has no such state. Stretch it to match the hero card's width.
+- **Figma Toast: `Message` text property**, shared by every variant.
+
+### Changed
+- **Figma Toast: `Type` is now `Tone`**, with the same names as the rest of the library: Generic → neutral, Info → info, Success → success, Alert → warning, Error → danger. The variants were renamed in place, so existing toasts stay linked and keep their text.
+
 ## 0.19.0 — 2026-12-14
 
 ### Breaking — Button simplified to match how it's used
