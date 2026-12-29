@@ -5,6 +5,7 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 ## Unreleased
 
 ### Added
+- **Icons: `@aslicopper/react/icons`.** Spiro's icon set is Phosphor Icons 2.1, the same set as the new Figma library "Spiro Icons". It's a separate entry point, so apps that only use components don't load any icons. It adds `@phosphor-icons/react` as a dependency and is ES modules only, because Phosphor's CommonJS file can't be loaded by Node. Usage rules and the update routine are in the README under Icons.
 - **Figma pill Toast: `Message` text property**, shared by every variant.
 - **Figma Button: `Label` text property**, shared by all 30 variants, so the text can be edited from the side panel. Edited labels are kept. The sample text is now the same in every variant ("Book test ride"). React is unchanged: the label is still `children`.
 

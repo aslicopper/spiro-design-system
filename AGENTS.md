@@ -47,3 +47,4 @@ are read by every agent: Claude Code (through `CLAUDE.md`), Codex, Cursor and ot
 ### Index
 
 - [Figma DS file sync](docs/memory/figma-ds-file-sync.md) — Figma file key, Clash now loadable + letterSpacing px gotcha, vertical-trim origin, stale plugin, repo drift
+- [Spiro Icons](docs/memory/spiro-icons.md) — Phosphor is the icon set, Figma file key, custom icons still missing, CommonJS and publishing traps
