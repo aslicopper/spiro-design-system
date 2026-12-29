@@ -127,7 +127,7 @@ Status as of 2026-12-02:
 | Text styles (41) | Identical in Figma and repo. |
 | Effect styles (10), gradient paint styles (45) | Same names |
 | Typography variables (`fontSize/*`, `fontFamily/*` …) | In `tokens-studio.json`, not `figma-import.json` |
-| Components | 14 in both, plus 2 that exist only in Figma (below). Toast is pills only; the status strip under the Consumer App hero (`Hero/Toast`) stays in the app file |
+| Components | 14 in both, plus 3 that exist only in Figma (below). Toast is pills only; the status strip under the Consumer App hero (`Hero/Toast`) stays in the app file |
 
 Components in Figma that aren't in the repo yet:
 
@@ -135,6 +135,7 @@ Components in Figma that aren't in the repo yet:
 | --- | --- | --- |
 | Top Nav | Default, Zero balance, Variant3 | 375×72. Avatar, Spiro wordmark and wallet pill |
 | Wallet Chip | Alert = No / Yes | White pill with wallet icon and "KES" amount. Alert adds a `danger/default` dot |
+| Attention card | Tone = neutral / warning / danger | 64 tall, 300 wide in a rail or full width when alone. Title, Detail and Icon properties, with a dark xs Button whose Label is editable from the card |
 
 ## Repository layout
 
