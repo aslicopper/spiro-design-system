@@ -15,6 +15,9 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 ### Removed
 - **Figma banner Toast** (360px wide, Tone × Close, 8 variants). No screen in Consumer App 2.0 or Credtrack used it. The pill Toast is now the only Toast in the library, and the preview page shows it. The pill has no close button.
 
+### Fixed
+- **React Button: the destructive button keeps its red background while pressed.** The pressed style used `--spiro-color-red-700`, which doesn't exist, so the background disappeared. It now uses `--spiro-red-700`.
+
 ## 0.19.0 — 2026-12-14
 
 ### Breaking — Button simplified to match how it's used
