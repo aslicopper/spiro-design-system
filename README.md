@@ -66,6 +66,37 @@ import { Button } from '@aslicopper/react';
 export const App = () => <Button variant="primary">Swap battery</Button>;
 ```
 
+## Icons
+
+Spiro uses [Phosphor Icons](https://phosphoricons.com) 2.1 (MIT) in Figma and in code.
+
+- **Figma:** the [Spiro Icons](https://www.figma.com/design/bLbrkvqUsgdEVen8TLJGFi) library, a separate file from the component library.
+- **Code:** `@aslicopper/react/icons`. The name is the Figma name plus `Icon`, so `Wrench` is `WrenchIcon`.
+
+```tsx
+import { Button } from '@aslicopper/react';
+import { WrenchIcon, HouseIcon } from '@aslicopper/react/icons';
+
+<Button leadingIcon={<WrenchIcon />}>Book service</Button>  // Button sets the size
+<HouseIcon size={24} weight="fill" />                       // active tab
+```
+
+| Setting | Use |
+| --- | --- |
+| Format (Figma only) | Always **Outline**. It recolours with one fill and scales cleanly |
+| Weight | **Regular** by default. **Fill** for active tabs, and for map and service icons |
+| Colour | Icons take the text colour. Set `color` with a `--spiro-*` token |
+
+In Next.js, use the icons in client components (`'use client'`).
+
+**Keeping icons up to date.** Neither side updates itself. Check for a new Phosphor version every six months, or when an icon is missing, and update both sides in the same piece of work:
+
+1. **Figma:** add new or changed icons to the existing Spiro Icons file, then publish. Never replace the file with a fresh copy: screens are linked to this one.
+2. **Code:** raise `@phosphor-icons/react` in `packages/react/package.json`, and release as usual.
+3. Note the Phosphor version in the changelog and above.
+
+Don't edit Phosphor's own icons. Icons that Phosphor doesn't have, such as swap station, go on a separate "Spiro custom" page in the Figma file and in `packages/react`. None have been added yet.
+
 ## Releasing
 
 ```

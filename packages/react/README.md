@@ -3,6 +3,7 @@
 Spiro Design System React components. Currently ships:
 
 - `Button` — pill-shaped, six variants, three sizes, transient success state, full a11y.
+- Icons — Phosphor, from `@aslicopper/react/icons`. See Icons in the root README.
 
 More components will land here as they're promoted out of the Figma library.
 
@@ -41,4 +42,4 @@ To rebrand: override the `--spiro-*` variables in your global stylesheet — com
 npm run build
 ```
 
-Outputs `dist/index.{js,cjs,d.ts}` plus `dist/styles.css`.
+Outputs `dist/index.{js,cjs,d.ts}` and `dist/icons.{js,d.ts}`, plus `dist/styles.css`.

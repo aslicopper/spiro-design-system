@@ -2,6 +2,11 @@
 
 All notable changes are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/) and the project follows [SemVer](https://semver.org/).
 
+## Unreleased
+
+### Added
+- **Icons: `@aslicopper/react/icons`.** Spiro's icon set is Phosphor Icons 2.1, the same set as the new Figma library "Spiro Icons". It's a separate entry point, so apps that only use components don't load any icons. It adds `@phosphor-icons/react` as a dependency and is ES modules only, because Phosphor's CommonJS file can't be loaded by Node. Usage rules and the update routine are in the README under Icons.
+
 ## 0.19.0 — 2026-12-14
 
 ### Breaking — Button simplified to match how it's used
