@@ -6,6 +6,7 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 
 ### Added
 - **Figma pill Toast: `Message` text property**, shared by every variant.
+- **Figma Button: `Label` text property**, shared by all 30 variants, so the text can be edited from the side panel. Edited labels are kept. The sample text is now the same in every variant ("Book test ride"). React is unchanged: the label is still `children`.
 
 ### Changed
 - **Figma pill Toast: `Type` is now `Tone`**, with the same names as the rest of the library: Generic → neutral, Info → info, Success → success, Alert → warning, Error → danger. The variants were renamed in place, so existing toasts stay linked and keep their text. The library Toast is pills only; the Consumer App's hero status strip (`Hero/Toast`) stays in the app file.
