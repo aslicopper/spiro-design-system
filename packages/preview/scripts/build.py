@@ -733,17 +733,26 @@ def component_gallery():
     """
     sections.append(f'<h3 class="cg-h">Accordion</h3><div class="cg-stack">{accordions}</div>')
 
-    # Toast
+    # Toast (pill, 5 tones). Neutral has no icon.
+    toast_icons = {
+        "info":    '<path d="M8 7.5v4"/><path d="M8 4.5h.01"/>',
+        "success": '<path d="M3.5 8.5l3 3 6-7"/>',
+        "warning": '<path d="M8 4.5v4"/><path d="M8 11.5h.01"/>',
+        "danger":  '<path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/>',
+    }
     toasts = "".join([
-        f'<div class="cg-toast cg-toast--{t}"><span class="cg-toast__icon">●</span><span>{msg}</span><span class="cg-toast__close">×</span></div>'
+        f'<div class="cg-toast cg-toast--{t}">'
+        + (f'<span class="cg-toast__icon"><svg viewBox="0 0 16 16" aria-hidden="true">{toast_icons[t]}</svg></span>' if t in toast_icons else "")
+        + f'<span>{msg}</span></div>'
         for t, msg in [
-            ('info', 'New service centre opening in Westlands'),
-            ('success', 'Booking confirmed'),
-            ('warning', 'Service due in 5 days'),
-            ('danger', 'Payment failed — please retry'),
+            ("neutral", "Session expired"),
+            ("info", "Map loaded"),
+            ("success", "Code sent"),
+            ("warning", "Location required"),
+            ("danger", "Sync failed"),
         ]
     ])
-    sections.append(f'<h3 class="cg-h">Toast</h3><div class="cg-stack">{toasts}</div>')
+    sections.append(f'<h3 class="cg-h">Toast</h3><div class="cg-row">{toasts}</div>')
 
     # Wrap each section (h3 + body) in a card and wrap the whole thing in
     # a masonry container. CSS columns handle the asymmetric layout.
@@ -2012,15 +2021,19 @@ p  { margin: 0 0 12px 0; color: var(--spiro-fg-default); }
                        font-size: 14px; color: var(--spiro-fg-muted); line-height: 1.5; }
 
 /* Toast */
-.cg-toast { display: flex; align-items: center; gap: 12px; padding: 12px 16px;
-            border-radius: 8px; border: 1px solid; max-width: 480px;
-            font-family: var(--spiro-font-sans); font-size: 14px; }
-.cg-toast__icon  { font-size: 8px; }
-.cg-toast__close { margin-left: auto; opacity: 0.7; cursor: pointer; }
-.cg-toast--info    { background: var(--spiro-info-bg);    border-color: var(--spiro-info-default);    color: var(--spiro-info-fg); }
-.cg-toast--success { background: var(--spiro-success-bg); border-color: var(--spiro-success-default); color: var(--spiro-success-fg); }
-.cg-toast--warning { background: var(--spiro-warning-bg); border-color: var(--spiro-warning-default); color: var(--spiro-warning-fg); }
-.cg-toast--danger  { background: var(--spiro-danger-bg);  border-color: var(--spiro-danger-default);  color: var(--spiro-danger-fg); }
+.cg-toast { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px 8px 8px;
+            border-radius: var(--spiro-radius-pill); white-space: nowrap;
+            background: var(--spiro-bg-default); color: var(--spiro-fg-on-inverse);
+            font-family: var(--spiro-font-sans); font-size: 16px; line-height: 24px; }
+.cg-toast--neutral { padding-left: 12px; }
+.cg-toast__icon { display: inline-flex; align-items: center; justify-content: center;
+                  width: 24px; height: 24px; border-radius: var(--spiro-radius-pill); }
+.cg-toast__icon svg { width: 16px; height: 16px; fill: none; stroke: var(--spiro-fg-on-accent);
+                      stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.cg-toast--info    .cg-toast__icon { background: var(--spiro-info-default); }
+.cg-toast--success .cg-toast__icon { background: var(--spiro-success-default); }
+.cg-toast--warning .cg-toast__icon { background: var(--spiro-warning-default); }
+.cg-toast--danger  .cg-toast__icon { background: var(--spiro-danger-default); }
 
 /* ===== Prompts ===== */
 .prompt-stack { display: flex; flex-direction: column; gap: 14px; }
