@@ -100,7 +100,7 @@ Don't edit Phosphor's own icons. Icons that Phosphor doesn't have, such as swap 
 ## Releasing
 
 ```
-git tag v0.19.0 && git push --tags
+git tag v0.20.0 && git push --tags
 ```
 
 The `Publish` GitHub Action builds every package, pushes to GitHub Packages, and creates a GitHub Release with generated notes.
