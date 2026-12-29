@@ -2,6 +2,14 @@
 
 All notable changes are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/) and the project follows [SemVer](https://semver.org/).
 
+## Unreleased
+
+### Added
+- **Figma pill Toast: `Message` text property**, shared by every variant.
+
+### Changed
+- **Figma pill Toast: `Type` is now `Tone`**, with the same names as the rest of the library: Generic → neutral, Info → info, Success → success, Alert → warning, Error → danger. The variants were renamed in place, so existing toasts stay linked and keep their text. The library Toast is pills only; the Consumer App's hero status strip (`Hero/Toast`) stays in the app file.
+
 ## 0.19.0 — 2026-12-14
 
 ### Breaking — Button simplified to match how it's used
