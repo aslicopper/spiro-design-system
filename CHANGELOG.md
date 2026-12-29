@@ -10,6 +10,9 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 ### Changed
 - **Figma pill Toast: `Type` is now `Tone`**, with the same names as the rest of the library: Generic → neutral, Info → info, Success → success, Alert → warning, Error → danger. The variants were renamed in place, so existing toasts stay linked and keep their text. The library Toast is pills only; the Consumer App's hero status strip (`Hero/Toast`) stays in the app file.
 
+### Removed
+- **Figma banner Toast** (360px wide, Tone × Close, 8 variants). No screen in Consumer App 2.0 or Credtrack used it. The pill Toast is now the only Toast in the library, and the preview page shows it. The pill has no close button.
+
 ## 0.19.0 — 2026-12-14
 
 ### Breaking — Button simplified to match how it's used
