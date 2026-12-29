@@ -138,7 +138,7 @@
   background-color: var(--spiro-danger-hover);
 }
 .spiro-btn--destructive:active:not(:disabled) {
-  background-color: var(--spiro-color-red-700);
+  background-color: var(--spiro-red-700);
 }
 
 /* dark — inverse fill: navy with cream label in Light mode, cream with
