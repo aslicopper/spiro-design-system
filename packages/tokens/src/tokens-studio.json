@@ -9386,6 +9386,26 @@
         "$type": "dimension",
         "$value": "1px"
       },
+      "1-5": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "STROKE_FLOAT"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "dimension",
+        "$value": "1.5px"
+      },
+      "1-75": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "STROKE_FLOAT"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "dimension",
+        "$value": "1.75px"
+      },
       "2": {
         "$extensions": {
           "com.figma.scopes": [
@@ -9395,6 +9415,26 @@
         },
         "$type": "dimension",
         "$value": "2px"
+      },
+      "2-5": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "STROKE_FLOAT"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "dimension",
+        "$value": "2.5px"
+      },
+      "2-75": {
+        "$extensions": {
+          "com.figma.scopes": [
+            "STROKE_FLOAT"
+          ],
+          "com.figma.hiddenFromPublishing": false
+        },
+        "$type": "dimension",
+        "$value": "2.75px"
       },
       "3": {
         "$extensions": {

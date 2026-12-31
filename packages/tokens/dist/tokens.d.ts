@@ -408,6 +408,10 @@ export interface SpiroTokens {
   "border1": string | number;
   "border2": string | number;
   "border3": string | number;
+  "border15": string | number;
+  "border175": string | number;
+  "border25": string | number;
+  "border275": string | number;
   "shadowXs": string | number;
   "shadowSm": string | number;
   "shadowMd": string | number;
