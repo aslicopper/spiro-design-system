@@ -2,7 +2,7 @@
 
 All notable changes are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/) and the project follows [SemVer](https://semver.org/).
 
-## Unreleased
+## 0.20.0 — 2026-12-31
 
 ### Added
 - **Stroke steps between the whole numbers:** `stroke/1-5`, `stroke/1-75`, `stroke/2-5` and `stroke/2-75`, in Figma and in code as `--spiro-border-1-5` and so on. The names follow `space/0-5`. 1.5 and 1.75 are the icon line weights (README → Icons); 2.5 and 2.75 have no set use yet.
@@ -17,7 +17,7 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 - **Figma Input's typing state** shows half-typed text and a cursor that blinks in prototypes.
 - **Figma Input's `Icon` variant is replaced** by `Show prefix` and `Show suffix` switches, so a field can have both icons. No field in the app files used the old prefix or suffix variants.
 - **Figma Attention card and Input: icons from Spiro Icons.** The Attention card's `Icon` starts as BatteryLow with a 1.75 line and always takes the tone's colour (red on danger). Input's `Prefix icon` and `Suffix icon` start as MagnifyingGlass and Eye, in the state's colour, with the suffix at the field's right edge.
-- **Figma Attention card**, for something that needs the person's attention, with one action. It has three tones (neutral, warning, danger), `Title`, `Detail` and `Icon` properties, and the library Button (dark, xs) inside. It replaces the button version of Consumer App 2.0's local `Home/Attention card` (176 uses, no visible change); the version with a chevron stays in the app file. Icons keep their own colour, so set it on the icon for the danger tone. There is no React component yet.
+- **Figma Attention card**, for something that needs the person's attention, with one action. It has three tones (neutral, warning, danger), `Title`, `Detail` and `Icon` properties, and the library Button (dark, xs) inside. It replaces the button version of Consumer App 2.0's local `Home/Attention card` (176 uses, no visible change); the version with a chevron stays in the app file. There is no React component yet.
 - **Figma Bottom nav**, the floating bar at the bottom of an app, based on Consumer App 2.0's local `Home/Tab bar`. It has two to four tabs (`Show tab 3`, `Show tab 4`), each with its own label, icon, active icon, badge and `Active` switch. The default tabs are Home, Find us, Support and More. `Scrolled` shows icons only. Icons come from Spiro Icons (1.75 line, filled when active) and always take the tab's colour, and the badge is the library Badge. The scrolled bar is 46px tall (48px in the app file) so the labels are fully hidden. App screens still use their local version. There is no React component yet.
 - **Figma Bottom strip**, the floating strip above Bottom nav, based on Consumer App 2.0's local `Home/Bottom strip item`. `Trailing` picks the ending: chevron, button, code, dismiss or stars. Title, Subtitle, Show icon, Icon and Code are properties, and the button is the library Button (dark, sm). The icon comes from Spiro Icons at the 1.75 line and always takes the accent colour. The stars version has no icon, so the title is no longer cut off, and its `Stars` setting shows a rating from 0 to 5. **Bottom strip group** holds one or more strips in a slot: one is 343 wide, two or more are 311 each. App screens still use their local version. There is no React component yet.
 - **Suggested icons** in Figma for the Bottom nav tabs (16, each with its filled match), Chip (14), Dropdown and its options (14) and Bottom strip (13). Any other Spiro icon can still be chosen. Bottom strip, the Bottom nav tabs and Chip list SpiroSwap, SpiroService and SpiroCharging first.
@@ -36,6 +36,7 @@ All notable changes are documented here. The format is based on [Keep a Changelo
 - **Figma Badge matches the bottom nav.** The dot is 10px (was 8px) with a 2px `bg/contrast` ring. The count is a round 18px badge that widens for longer numbers, with a `Count` property. Warning counts use dark text.
 - **Figma Accordion matches the Pay Later FAQ rows.** No box, a Spiro Icons arrow instead of a dot, and `Title`, `Answer`, `Show arrow` and `Show divider` properties.
 - **Figma pill Toast: `Type` is now `Tone`**, with the same names as the rest of the library: Generic → neutral, Info → info, Success → success, Alert → warning, Error → danger. The variants were renamed in place, so existing toasts stay linked and keep their text. The library Toast is pills only; the Consumer App's hero status strip (`Hero/Toast`) stays in the app file.
+- Version 0.19.0 → 0.20.0 for all packages. `@aslicopper/react` now depends on `@aslicopper/tokens@^0.20.0`. The tokens gain the four stroke steps above; no existing token changes.
 
 ### Removed
 - **Figma Alert and Modal.** No screen in Consumer App 2.0 or Credtrack used them. Use the Attention card or Toast instead of Alert.
