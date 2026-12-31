@@ -412,6 +412,10 @@
   --spiro-border-1: 1px;
   --spiro-border-2: 2px;
   --spiro-border-3: 3px;
+  --spiro-border-1-5: 1.5px;
+  --spiro-border-1-75: 1.75px;
+  --spiro-border-2-5: 2.5px;
+  --spiro-border-2-75: 2.75px;
 
   /* ---------- Opacity ---------- */
   --spiro-0: 0.00;

@@ -5163,6 +5163,26 @@
           }
         },
         {
+          "name": "stroke/1-5",
+          "type": "FLOAT",
+          "scopes": [
+            "STROKE_FLOAT"
+          ],
+          "valuesByMode": {
+            "Default": 1.5
+          }
+        },
+        {
+          "name": "stroke/1-75",
+          "type": "FLOAT",
+          "scopes": [
+            "STROKE_FLOAT"
+          ],
+          "valuesByMode": {
+            "Default": 1.75
+          }
+        },
+        {
           "name": "stroke/2",
           "type": "FLOAT",
           "scopes": [
@@ -5170,6 +5190,26 @@
           ],
           "valuesByMode": {
             "Default": 2
+          }
+        },
+        {
+          "name": "stroke/2-5",
+          "type": "FLOAT",
+          "scopes": [
+            "STROKE_FLOAT"
+          ],
+          "valuesByMode": {
+            "Default": 2.5
+          }
+        },
+        {
+          "name": "stroke/2-75",
+          "type": "FLOAT",
+          "scopes": [
+            "STROKE_FLOAT"
+          ],
+          "valuesByMode": {
+            "Default": 2.75
           }
         },
         {
