@@ -626,13 +626,13 @@ def component_gallery():
         btn_rows.append(f'<div class="cg-row" style="background:{bg};">{cells}</div>')
     sections.append(f'<h3 class="cg-h">Button</h3><div class="cg-stack">{"".join(btn_rows)}</div>')
 
-    # Chip
-    chips = "".join([
-        '<span class="cg-chip cg-chip--default">New</span>',
-        '<span class="cg-chip cg-chip--selected">Active</span>',
-        '<span class="cg-chip cg-chip--deselected">Pending</span>',
-    ])
-    sections.append(f'<h3 class="cg-h">Chip</h3><div class="cg-row">{chips}</div>')
+    # Status chip
+    chips = "".join(
+        f'<span class="cg-status cg-status--{t}">{label}</span>'
+        for t, label in [('neutral', 'Service'), ('accent', 'New'), ('success', 'Delivered'),
+                         ('warning', 'Pending'), ('danger', 'Failed'), ('info', 'In review')]
+    )
+    sections.append(f'<h3 class="cg-h">Status chip</h3><div class="cg-row">{chips}</div>')
 
     # Input
     inputs = """
@@ -644,10 +644,13 @@ def component_gallery():
     sections.append(f'<h3 class="cg-h">Input</h3><div class="cg-stack">{inputs}</div>')
 
     # Badge
-    badges = "".join([
-        f'<span class="cg-badge" style="background: var(--spiro-{tone}-default); color: var(--spiro-fg-onAccent);">9</span>'
-        for tone in ('accent','success','warning','danger','info')
-    ])
+    tones = ('accent', 'success', 'warning', 'danger', 'info')
+    badges = "".join(f'<span class="cg-badge cg-badge--dot" style="background: var(--spiro-{t}-default);"></span>' for t in tones)
+    badges += "".join(
+        f'<span class="cg-badge" style="background: var(--spiro-{t}-default); '
+        f'color: var(--spiro-fg-{"on-light" if t == "warning" else "on-accent"});">9</span>'
+        for t in tones
+    )
     sections.append(f'<h3 class="cg-h">Badge</h3><div class="cg-row">{badges}</div>')
 
     # Switch (off / on)
@@ -670,50 +673,27 @@ def component_gallery():
     sections.append(f'<h3 class="cg-h">Checkbox</h3><div class="cg-row">{checks}</div>')
     sections.append(f'<h3 class="cg-h">Radio</h3><div class="cg-row">{radios}</div>')
 
-    # Tabs
+    # Chip
     tabs = """
-        <div class="cg-tab cg-tab--selected">Lease to own</div>
-        <div class="cg-tab cg-tab--deselected">Pay upfront</div>
-        <div class="cg-tab cg-tab--deselected">Fleet purchase</div>
+        <div class="cg-chip cg-chip--selected">All</div>
+        <div class="cg-chip cg-chip--dark">All</div>
+        <div class="cg-chip">Rental</div>
+        <div class="cg-chip cg-chip--disabled">12–2 pm</div>
+        <div class="cg-chip cg-chip--sm">Filters</div>
+        <div class="cg-chip-rec"><div class="cg-chip">KES 290</div><div class="cg-chip-rec__strip">1 swap</div></div>
     """
-    sections.append(f'<h3 class="cg-h">Tabs / Segment</h3><div class="cg-row">{tabs}</div>')
-
-    # Alert (4 tones)
-    alerts = "".join([
-        f'<div class="cg-alert cg-alert--{t}">'
-        f'<div class="cg-alert__title">{title}</div>'
-        f'<div class="cg-alert__body">{body}</div>'
-        f'</div>'
-        for t, title, body in [
-            ('info', 'Heads up', 'Service centres open until 8 PM today.'),
-            ('success', 'Saved', 'Your changes are live.'),
-            ('warning', 'Service due', 'Book your 90-day check soon.'),
-            ('danger', 'Action required', 'Payment failed — retry to continue.'),
-        ]
-    ])
-    sections.append(f'<h3 class="cg-h">Alert</h3><div class="cg-stack">{alerts}</div>')
-
-    # Modal
-    modal = """
-        <div class="cg-modal">
-          <div class="cg-modal__head">
-            <div class="cg-modal__title">Confirm action</div>
-            <div class="cg-modal__close">×</div>
-          </div>
-          <div class="cg-modal__body">Are you sure you want to do this? This action cannot be undone.</div>
-          <div class="cg-modal__actions">
-            <button class="spiro-btn spiro-btn--secondary spiro-btn--md">Cancel</button>
-            <button class="spiro-btn spiro-btn--primary spiro-btn--md">Confirm</button>
-          </div>
-        </div>
-    """
-    sections.append(f'<h3 class="cg-h">Modal</h3><div class="cg-stack">{modal}</div>')
+    sections.append(f'<h3 class="cg-h">Chip</h3><div class="cg-row">{tabs}</div>')
 
     # Dropdown / Select
-    dropdowns = """
-        <div class="cg-dropdown cg-dropdown--default"><span>Select an option</span><span class="cg-dropdown__chev">▾</span></div>
-        <div class="cg-dropdown cg-dropdown--focus"><span>Select an option</span><span class="cg-dropdown__chev">▾</span></div>
-        <div class="cg-dropdown cg-dropdown--disabled"><span>Disabled</span><span class="cg-dropdown__chev">▾</span></div>
+    chev = '<svg class="cg-dropdown__chev" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>'
+    dropdowns = f"""
+        <div class="cg-dropdown"><span>Select an option</span>{chev}</div>
+        <div class="cg-dropdown cg-dropdown--open"><span>Select an option</span>{chev}</div>
+        <div class="cg-menu"><div class="cg-option">Kenya</div><div class="cg-option cg-option--selected">Uganda</div><div class="cg-option">Rwanda</div></div>
+        <div class="cg-dropdown cg-dropdown--filled"><span>Kenya</span>{chev}</div>
+        <div class="cg-dropdown cg-dropdown--error"><span>Select an option</span>{chev}</div>
+        <div class="cg-dropdown cg-dropdown--disabled"><span>Select an option</span>{chev}</div>
+        <div class="cg-dropdown cg-dropdown--lg"><span>Select an option</span>{chev}</div>
     """
     sections.append(f'<h3 class="cg-h">Dropdown</h3><div class="cg-stack">{dropdowns}</div>')
 
@@ -728,7 +708,7 @@ def component_gallery():
         </div>
         <div class="cg-accordion cg-accordion--expanded">
           <div class="cg-accordion__head"><span>How does battery swap work?</span><span class="cg-accordion__chev">▴</span></div>
-          <div class="cg-accordion__body">Roll into a swap station, slot in your spent battery, take a fresh one — under ninety seconds, no plug, no wait.</div>
+          <div class="cg-accordion__body">Roll into a swap station, slot in your spent battery, take a fresh one. It takes under ninety seconds.</div>
         </div>
     """
     sections.append(f'<h3 class="cg-h">Accordion</h3><div class="cg-stack">{accordions}</div>')
@@ -1928,26 +1908,31 @@ p  { margin: 0 0 12px 0; color: var(--spiro-fg-default); }
           margin-bottom: 0; }
 .cg-card .cg-row { padding: 0; border: 0; background: transparent; }
 
-/* Chip mockups */
-.cg-chip { padding: 4px 12px; border-radius: 9999px; font-size: 12px; font-weight: 600;
-           text-transform: uppercase; letter-spacing: 0.04em; font-family: var(--spiro-font-sans); }
-.cg-chip--default { background: var(--spiro-bg-subtle); color: var(--spiro-fg-default); }
-.cg-chip--selected { background: var(--spiro-accent-selected); color: var(--spiro-accent-selected-fg); }
-.cg-chip--deselected { background: var(--spiro-accent-deselected); color: var(--spiro-accent-deselected-fg); }
+/* Status chip */
+.cg-status { padding: 2px 8px; border-radius: 9999px; font-size: 12px; line-height: 14px; font-weight: 600;
+             text-transform: uppercase; font-family: var(--spiro-font-sans); }
+.cg-status--neutral { background: var(--spiro-bg-muted); color: var(--spiro-fg-muted); }
+.cg-status--accent  { background: var(--spiro-accent-deselected); color: var(--spiro-accent-deselected-fg); }
+.cg-status--success { background: var(--spiro-success-bg); color: var(--spiro-success-fg); }
+.cg-status--warning { background: var(--spiro-warning-bg); color: var(--spiro-warning-fg); }
+.cg-status--danger  { background: var(--spiro-danger-bg); color: var(--spiro-danger-fg); }
+.cg-status--info    { background: var(--spiro-info-bg); color: var(--spiro-info-fg); }
 
 /* Input mockups */
 .cg-input { padding: 10px 14px; border-radius: 8px; background: var(--spiro-bg-canvas);
             border: 1px solid var(--spiro-border-default); font-size: 14px;
             color: var(--spiro-fg-muted); font-family: var(--spiro-font-sans);
             width: 280px; box-sizing: border-box; }
-.cg-input--focus { border-color: var(--spiro-border-focus); border-width: 2px; padding: 9px 13px; }
+.cg-input--focus { border-color: var(--spiro-fg-default); border-width: var(--spiro-border-1-5); padding: 9.5px 13.5px; }
 .cg-input--error { border-color: var(--spiro-danger-default); color: var(--spiro-danger-default); }
 .cg-input--disabled { opacity: 0.55; }
 
 /* Badge */
-.cg-badge { display: inline-flex; align-items: center; justify-content: center;
-            min-width: 18px; height: 18px; padding: 0 6px; border-radius: 9999px;
-            font-size: 11px; font-weight: 600; font-family: var(--spiro-font-sans); }
+.cg-badge { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
+            min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9999px;
+            box-shadow: 0 0 0 2px var(--spiro-bg-contrast);
+            font-size: 12px; font-weight: 600; font-family: var(--spiro-font-sans); }
+.cg-badge--dot { min-width: 10px; width: 10px; height: 10px; padding: 0; }
 
 /* Switch */
 .cg-switch { width: 36px; height: 20px; border-radius: 9999px; padding: 2px;
@@ -1955,54 +1940,51 @@ p  { margin: 0 0 12px 0; color: var(--spiro-fg-default); }
 .cg-switch--off { background: var(--spiro-bg-muted); justify-content: flex-start; }
 .cg-switch--on  { background: var(--spiro-accent-default); justify-content: flex-end; }
 .cg-switch__thumb { width: 16px; height: 16px; border-radius: 9999px;
-                    background: var(--spiro-fg-onAccent); }
+                    background: var(--spiro-fg-on-accent); }
 
 /* Checkbox + Radio */
 .cg-check { width: 18px; height: 18px; border-radius: 4px; display: inline-flex;
             align-items: center; justify-content: center; font-size: 12px;
-            color: var(--spiro-fg-onAccent); font-weight: 700; }
+            color: var(--spiro-fg-on-accent); font-weight: 700; }
 .cg-check--unchecked { border: 1.5px solid var(--spiro-border-strong); background: transparent; }
 .cg-check--checked, .cg-check--indeterminate { background: var(--spiro-accent-default); }
 .cg-radio { width: 18px; height: 18px; border-radius: 9999px; box-sizing: border-box; }
 .cg-radio--off { border: 1.5px solid var(--spiro-border-strong); }
 .cg-radio--on  { border: 5px solid var(--spiro-accent-default); }
 
-/* Tabs */
-.cg-tab { padding: 12px 24px; border-radius: 9999px; font-size: 14px; font-weight: 600;
-          font-family: var(--spiro-font-sans); cursor: pointer;
-          letter-spacing: var(--spiro-letter-tight); }
-.cg-tab--selected { background: var(--spiro-accent-selected); color: var(--spiro-accent-selected-fg); }
-.cg-tab--deselected { background: var(--spiro-accent-deselected); color: var(--spiro-accent-deselected-fg); }
-
-/* Alert */
-.cg-alert { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px;
-            border-radius: 8px; border: 1px solid; max-width: 480px; box-sizing: border-box; }
-.cg-alert__title { font-size: 16px; font-weight: 600; font-family: var(--spiro-font-sans); }
-.cg-alert__body  { font-size: 14px; opacity: 0.9; }
-.cg-alert--info    { background: var(--spiro-info-bg);    border-color: var(--spiro-info-default);    color: var(--spiro-info-fg); }
-.cg-alert--success { background: var(--spiro-success-bg); border-color: var(--spiro-success-default); color: var(--spiro-success-fg); }
-.cg-alert--warning { background: var(--spiro-warning-bg); border-color: var(--spiro-warning-default); color: var(--spiro-warning-fg); }
-.cg-alert--danger  { background: var(--spiro-danger-bg);  border-color: var(--spiro-danger-default);  color: var(--spiro-danger-fg); }
-
-/* Modal */
-.cg-modal { background: var(--spiro-bg-canvas); border: 1px solid var(--spiro-border-subtle);
-            border-radius: 16px; padding: 24px; max-width: 480px;
-            box-shadow: var(--spiro-shadow-lg); display: flex; flex-direction: column; gap: 16px; }
-.cg-modal__head { display: flex; justify-content: space-between; align-items: center; }
-.cg-modal__title { font-size: 20px; font-weight: 600; font-family: var(--spiro-font-sans); color: var(--spiro-fg-default); }
-.cg-modal__close { font-size: 18px; color: var(--spiro-fg-muted); cursor: pointer; }
-.cg-modal__body { font-size: 16px; color: var(--spiro-fg-muted); line-height: 1.5; }
-.cg-modal__actions { display: flex; gap: 12px; justify-content: flex-end; }
+/* Chip */
+.cg-chip { display: inline-flex; align-items: center; height: 40px; padding: 0 16px; box-sizing: border-box;
+           border-radius: 9999px; font-size: 16px; font-weight: 600; font-family: var(--spiro-font-sans);
+           cursor: pointer; background: var(--spiro-bg-subtle); color: var(--spiro-fg-muted);
+           border: 1px solid var(--spiro-border-default); }
+.cg-chip--selected { background: var(--spiro-bg-contrast); color: var(--spiro-fg-default); border-color: var(--spiro-fg-subtle); }
+.cg-chip--disabled { opacity: 0.4; cursor: default; }
+.cg-chip--sm { height: 32px; padding: 0 12px; font-size: 14px; }
+.cg-chip--dark { background: var(--spiro-bg-inverse); color: var(--spiro-fg-on-inverse); border-color: var(--spiro-bg-inverse); }
+.cg-chip-rec { display: inline-flex; flex-direction: column; border-radius: 20px; background: var(--spiro-accent-subtle); }
+.cg-chip-rec .cg-chip { justify-content: center; }
+.cg-chip-rec__strip { padding: 4px 8px; font-size: 12px; line-height: 14px; text-transform: uppercase; text-align: center;
+                      font-family: var(--spiro-font-sans); font-weight: 600; color: var(--spiro-decorative-fg-blue-bold); }
 
 /* Dropdown */
-.cg-dropdown { display: flex; align-items: center; justify-content: space-between;
-               padding: 12px 16px; border-radius: 8px; background: var(--spiro-bg-canvas);
+.cg-dropdown { display: flex; align-items: center; justify-content: space-between; height: 40px;
+               padding: 0 12px; border-radius: 8px; background: var(--spiro-bg-canvas);
                border: 1px solid var(--spiro-border-default); font-size: 14px;
                color: var(--spiro-fg-muted); font-family: var(--spiro-font-sans); cursor: pointer;
                width: 280px; box-sizing: border-box; }
-.cg-dropdown--focus { border-color: var(--spiro-border-focus); border-width: 2px; padding: 11px 15px; }
-.cg-dropdown--disabled { opacity: 0.55; }
-.cg-dropdown__chev { color: var(--spiro-fg-muted); }
+.cg-dropdown--lg { height: 50px; padding: 0 16px; font-size: 16px; background: var(--spiro-bg-contrast); }
+.cg-dropdown--open { border: 1.5px solid var(--spiro-fg-default); }
+.cg-dropdown--open .cg-dropdown__chev { transform: rotate(180deg); }
+.cg-dropdown--filled { color: var(--spiro-fg-default); font-weight: 600; }
+.cg-dropdown--error { border-color: var(--spiro-danger-default); color: var(--spiro-danger-default); }
+.cg-dropdown--disabled { opacity: 0.55; cursor: default; }
+.cg-dropdown__chev { color: var(--spiro-fg-muted); flex: none; }
+.cg-menu { width: 280px; box-sizing: border-box; padding: 4px; border-radius: 12px; background: var(--spiro-bg-contrast);
+           border: 1px solid var(--spiro-border-default); box-shadow: var(--spiro-shadow-lg); }
+.cg-option { display: flex; align-items: center; justify-content: space-between; height: 40px; padding: 0 12px; box-sizing: border-box;
+             border-radius: 8px; font-size: 14px; color: var(--spiro-fg-default); font-family: var(--spiro-font-sans); }
+.cg-option--selected { background: var(--spiro-bg-subtle); font-weight: 600; }
+.cg-option--selected::after { content: "✓"; }
 
 /* Tooltip */
 .cg-tooltip { display: inline-block; padding: 8px 12px; border-radius: 8px;
@@ -2010,15 +1992,13 @@ p  { margin: 0 0 12px 0; color: var(--spiro-fg-default); }
               font-size: 13px; font-family: var(--spiro-font-sans); }
 
 /* Accordion */
-.cg-accordion { background: var(--spiro-bg-canvas); border: 1px solid var(--spiro-border-subtle);
-                border-radius: 8px; padding: 12px 16px;
-                max-width: 480px; box-sizing: border-box; }
-.cg-accordion__head { display: flex; justify-content: space-between; align-items: center;
+.cg-accordion { padding: 12px 0; width: 335px; max-width: 100%; box-sizing: border-box;
+                border-bottom: 1px solid var(--spiro-border-subtle); }
+.cg-accordion:last-child { border-bottom: 0; }
+.cg-accordion__head { display: flex; justify-content: space-between; align-items: center; gap: 12px;
                        font-weight: 600; font-size: 16px; color: var(--spiro-fg-default); }
 .cg-accordion__chev { color: var(--spiro-fg-muted); }
-.cg-accordion__body { margin-top: 12px; padding-top: 12px;
-                       border-top: 1px solid var(--spiro-border-subtle);
-                       font-size: 14px; color: var(--spiro-fg-muted); line-height: 1.5; }
+.cg-accordion__body { margin-top: 8px; font-size: 14px; color: var(--spiro-fg-muted); line-height: 1.5; }
 
 /* Toast */
 .cg-toast { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px 8px 8px;
